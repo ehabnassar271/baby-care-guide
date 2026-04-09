@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <h1>Baby Care Guide - Icon Generator</h1>
+    <p>Right-click each canvas and "Save image as..." to download the icons:</p>
+    
+    <h2>192x192 Icon</h2>
+    <canvas id="icon192" width="192" height="192"></canvas>
+    
+    <h2>512x512 Icon</h2>
+    <canvas id="icon512" width="512" height="512"></canvas>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const scale = size / 512;
+
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#FFECD2');
+            gradient.addColorStop(0.5, '#FCB69F');
+            gradient.addColorStop(1, '#E8D5E4');
+            
+            // Rounded rectangle background
+            const radius = 80 * scale;
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, radius);
+            ctx.fill();
+
+            // Baby face circle
+            ctx.fillStyle = '#FFE5CC';
+            ctx.beginPath();
+            ctx.arc(size/2, 180*scale, 80*scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eyes
+            ctx.fillStyle = '#3D405B';
+            ctx.beginPath();
+            ctx.arc(230*scale, 170*scale, 12*scale, 0, Math.PI * 2);
+            ctx.arc(282*scale, 170*scale, 12*scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Smile
+            ctx.strokeStyle = '#E07A5F';
+            ctx.lineWidth = 6 * scale;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(256*scale, 200*scale, 36*scale, 0.2, Math.PI - 0.2);
+            ctx.stroke();
+
+            // Heart
+            ctx.fillStyle = '#E07A5F';
+            ctx.beginPath();
+            ctx.moveTo(256*scale, 330*scale);
+            // Left side
+            ctx.bezierCurveTo(256*scale, 310*scale, 230*scale, 290*scale, 200*scale, 290*scale);
+            ctx.bezierCurveTo(170*scale, 290*scale, 160*scale, 310*scale, 160*scale, 330*scale);
+            ctx.bezierCurveTo(160*scale, 360*scale, 190*scale, 385*scale, 256*scale, 420*scale);
+            // Right side
+            ctx.bezierCurveTo(322*scale, 385*scale, 352*scale, 360*scale, 352*scale, 330*scale);
+            ctx.bezierCurveTo(352*scale, 310*scale, 342*scale, 290*scale, 312*scale, 290*scale);
+            ctx.bezierCurveTo(282*scale, 290*scale, 256*scale, 310*scale, 256*scale, 330*scale);
+            ctx.fill();
+
+            // Medical cross
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            // Vertical bar
+            ctx.beginPath();
+            ctx.roundRect(368*scale, 90*scale, 40*scale, 120*scale, 8*scale);
+            ctx.fill();
+            // Horizontal bar
+            ctx.beginPath();
+            ctx.roundRect(328*scale, 130*scale, 120*scale, 40*scale, 8*scale);
+            ctx.fill();
+
+            // Text "BC"
+            ctx.fillStyle = '#3D405B';
+            ctx.font = `bold ${120*scale}px Arial, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('BC', size/2, 450*scale);
+        }
+
+        // Generate both icons
+        drawIcon(document.getElementById('icon192'));
+        drawIcon(document.getElementById('icon512'));
+
+        // Auto-download function
+        function downloadIcons() {
+            ['icon192', 'icon512'].forEach(id => {
+                const canvas = document.getElementById(id);
+                const link = document.createElement('a');
+                link.download = id === 'icon192' ? 'icon-192.png' : 'icon-512.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        // Add download button
+        const btn = document.createElement('button');
+        btn.textContent = 'Download Both Icons';
+        btn.style.cssText = 'padding:15px 30px;font-size:16px;margin:20px 0;cursor:pointer;background:#4CAF50;color:white;border:none;border-radius:8px;font-weight:bold';
+        btn.onclick = downloadIcons;
+        document.body.insertBefore(btn, document.querySelector('h2'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Test Checklist</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #FCB69F;
+        }
+        .test-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ccc;
+        }
+        .test-item.pass {
+            border-left-color: #4CAF50;
+        }
+        .test-item.fail {
+            border-left-color: #f44336;
+        }
+        button {
+            background: #FCB69F;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #E07A5F;
+        }
+        .status {
+            font-weight: bold;
+            float: right;
+        }
+        .pass .status {
+            color: #4CAF50;
+        }
+        .fail .status {
+            color: #f44336;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Baby Care Guide PWA - Test Checklist</h1>
+    
+    <button onclick="runAllTests()">▶️ Run All Tests</button>
+    <button onclick="location.reload()">🔄 Reset Tests</button>
+
+    <div id="test1" class="test-item">
+        <span class="status">⏳ Pending</span>
+        <h3>1. Service Worker Registration</h3>
+        <p>Checks if service worker is properly registered</p>
+        <div id="test1-details"></div>
+    </div>
+
+    <div id="test2" class="test-item">
+        <span class="status">⏳ Pending</span>
+        <h3>2. Manifest File</h3>
+        <p>Verifies manifest.json is accessible</p>
+        <div id="test2-details"></div>
+    </div>
+
+    <div id="test3" class="test-item">
+        <span class="status">⏳ Pending</span>
+        <h3>3. App Icons</h3>
+        <p>Checks if icon files exist</p>
+        <div id="test3-details"></div>
+    </div>
+
+    <div id="test4" class="test-item">
+        <span class="status">⏳ Pending</span>
+        <h3>4. HTTPS Protocol</h3>
+        <p>PWA requires HTTPS (or localhost)</p>
+        <div id="test4-details"></div>
+    </div>
+
+    <div id="test5" class="test-item">
+        <span class="status">⏳ Pending</span>
+        <h3>5. Offline Support</h3>
+        <p>Checks if cache is working</p>
+        <div id="test5-details"></div>
+    </div>
+
+    <div id="test6" class="test-item">
+        <span class="status">⏳ Pending</span>
+        <h3>6. Install Prompt</h3>
+        <p>Verifies beforeinstallprompt event</p>
+        <div id="test6-details"></div>
+    </div>
+
+    <script>
+        async function testServiceWorker() {
+            const item = document.getElementById('test1');
+            const details = document.getElementById('test1-details');
+            
+            if ('serviceWorker' in navigator) {
+                try {
+                    const registration = await navigator.serviceWorker.getRegistration();
+                    if (registration) {
+                        item.classList.add('pass');
+                        item.querySelector('.status').textContent = '✅ Pass';
+                        details.innerHTML = `<code>Scope: ${registration.scope}</code>`;
+                    } else {
+                        throw new Error('Not registered');
+                    }
+                } catch (error) {
+                    item.classList.add('fail');
+                    item.querySelector('.status').textContent = '❌ Fail';
+                    details.innerHTML = `<code>Error: ${error.message}</code>`;
+                }
+            } else {
+                item.classList.add('fail');
+                item.querySelector('.status').textContent = '❌ Fail';
+                details.innerHTML = '<code>Service Worker not supported</code>';
+            }
+        }
+
+        async function testManifest() {
+            const item = document.getElementById('test2');
+            const details = document.getElementById('test2-details');
+            
+            try {
+                const response = await fetch('./manifest.json');
+                if (response.ok) {
+                    const manifest = await response.json();
+                    item.classList.add('pass');
+                    item.querySelector('.status').textContent = '✅ Pass';
+                    details.innerHTML = `<code>Name: ${manifest.name}</code>`;
+                } else {
+                    throw new Error('Not found');
+                }
+            } catch (error) {
+                item.classList.add('fail');
+                item.querySelector('.status').textContent = '❌ Fail';
+                details.innerHTML = `<code>manifest.json not accessible</code>`;
+            }
+        }
+
+        async function testIcons() {
+            const item = document.getElementById('test3');
+            const details = document.getElementById('test3-details');
+            
+            try {
+                const icon192 = await fetch('./icon-192.png');
+                const icon512 = await fetch('./icon-512.png');
+                
+                if (icon192.ok && icon512.ok) {
+                    item.classList.add('pass');
+                    item.querySelector('.status').textContent = '✅ Pass';
+                    details.innerHTML = '<code>Both icons found (192x192 & 512x512)</code>';
+                } else {
+                    throw new Error('Icons missing');
+                }
+            } catch (error) {
+                item.classList.add('fail');
+                item.querySelector('.status').textContent = '❌ Fail';
+                details.innerHTML = '<code>⚠️ Icons not found - Generate them with icon-generator.html</code>';
+            }
+        }
+
+        function testHTTPS() {
+            const item = document.getElementById('test4');
+            const details = document.getElementById('test4-details');
+            
+            if (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+                item.classList.add('pass');
+                item.querySelector('.status').textContent = '✅ Pass';
+                details.innerHTML = `<code>Protocol: ${location.protocol}</code>`;
+            } else {
+                item.classList.add('fail');
+                item.querySelector('.status').textContent = '❌ Fail';
+                details.innerHTML = '<code>⚠️ HTTPS required for PWA. Deploy to GitHub Pages/Netlify/Vercel</code>';
+            }
+        }
+
+        async function testOffline() {
+            const item = document.getElementById('test5');
+            const details = document.getElementById('test5-details');
+            
+            if ('caches' in window) {
+                try {
+                    const cacheNames = await caches.keys();
+                    if (cacheNames.length > 0) {
+                        item.classList.add('pass');
+                        item.querySelector('.status').textContent = '✅ Pass';
+                        details.innerHTML = `<code>Cache: ${cacheNames[0]}</code>`;
+                    } else {
+                        throw new Error('No caches');
+                    }
+                } catch (error) {
+                    item.classList.add('fail');
+                    item.querySelector('.status').textContent = '⚠️ Warning';
+                    details.innerHTML = '<code>Cache will be created on first page load</code>';
+                }
+            } else {
+                item.classList.add('fail');
+                item.querySelector('.status').textContent = '❌ Fail';
+                details.innerHTML = '<code>Cache API not supported</code>';
+            }
+        }
+
+        function testInstallPrompt() {
+            const item = document.getElementById('test6');
+            const details = document.getElementById('test6-details');
+            
+            // This test relies on the event being captured
+            setTimeout(() => {
+                const hasPrompt = window.deferredPrompt !== undefined;
+                if (hasPrompt) {
+                    item.classList.add('pass');
+                    item.querySelector('.status').textContent = '✅ Pass';
+                    details.innerHTML = '<code>Install prompt available</code>';
+                } else {
+                    item.classList.add('fail');
+                    item.querySelector('.status').textContent = '⚠️ Info';
+                    details.innerHTML = '<code>Install prompt will show if app is not installed and criteria are met</code>';
+                }
+            }, 1000);
+        }
+
+        async function runAllTests() {
+            await testServiceWorker();
+            await testManifest();
+            await testIcons();
+            testHTTPS();
+            await testOffline();
+            testInstallPrompt();
+        }
+
+        // Auto-run on load
+        window.addEventListener('load', () => {
+            setTimeout(runAllTests, 500);
+        });
+    </script>
+</body>
+</html>

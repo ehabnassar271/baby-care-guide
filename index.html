@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Care Guide | دليل رعاية الطفل</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#FCB69F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Baby Care">
+    
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Comprehensive bilingual baby care guide with vaccination tracking, growth monitoring, feeding schedules, and expert parenting tips in English and Arabic.">
+    <meta name="keywords" content="baby care, vaccination tracker, growth chart, parenting guide, bilingual, Arabic, English">
+    
+    <!-- App Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="shortcut icon" href="icon-192.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --peach:#FFECD2;--coral:#FCB69F;--lavender:#E8D5E4;--mint:#C9E4CA;--sky:#B8E0F7;
+            --cream:#FFF9F0;--deep-coral:#E07A5F;--forest:#5B8A72;--navy:#3D405B;--alert:#E63946;
+            --vitamin:#F4A261;--iron:#C44536;--sleep:#9B8EC7;--diaper:#4A90A4;--growth:#7CB9A8;--teething:#C2185B;
+            
+            /* Light mode colors */
+            --bg-primary:#FFF9F0;
+            --bg-secondary:#fff;
+            --bg-tertiary:#f5f5f5;
+            --text-primary:#3D405B;
+            --text-secondary:#666;
+            --border-color:#ddd;
+            --shadow:rgba(0,0,0,.08);
+            --shadow-hover:rgba(0,0,0,.15);
+        }
+
+        /* Dark mode colors */
+        body.dark-mode {
+            --bg-primary:#1a1a2e;
+            --bg-secondary:#16213e;
+            --bg-tertiary:#0f3460;
+            --text-primary:#eee;
+            --text-secondary:#bbb;
+            --border-color:#444;
+            --shadow:rgba(0,0,0,.3);
+            --shadow-hover:rgba(0,0,0,.5);
+            --cream:#1a1a2e;
+            --navy:#eee;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Nunito',sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;display:flex;min-height:100vh;transition:background-color .3s,color .3s}
+        body.rtl{font-family:'Tajawal',sans-serif;direction:rtl}
+
+        /* ACCESSIBILITY - Focus styles */
+        *:focus{outline:3px solid var(--coral);outline-offset:2px}
+        button:focus,a:focus,input:focus,select:focus{outline:3px solid var(--coral);outline-offset:2px}
+        .nav-btn:focus{outline:3px solid var(--navy);outline-offset:2px}
+
+        /* SIDEBAR */
+        .sidebar{width:140px;background:var(--bg-secondary);box-shadow:2px 0 12px var(--shadow);position:fixed;left:0;top:0;height:100vh;overflow-y:auto;z-index:1000;transition:transform .3s,background-color .3s}
+        body.rtl .sidebar{left:auto;right:0;box-shadow:-2px 0 12px var(--shadow)}
+        .sidebar-header{background:linear-gradient(135deg,var(--peach),var(--coral),var(--lavender));padding:15px 10px;text-align:center}
+        .sidebar-header h1{font-size:.9rem;color:var(--navy);margin-bottom:3px}
+        .sidebar-header .subtitle{font-size:.6rem;color:#666;display:none}
+        .sidebar-nav{padding:8px 0}
+        .sidebar-section{margin-bottom:6px}
+        .sidebar-section-title{padding:8px 12px;font-size:.65rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.3px}
+        
+        /* Sidebar collapsed state for mobile */
+        .sidebar-toggle{display:none;position:fixed;top:15px;left:15px;z-index:1001;background:var(--coral);color:#fff;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;box-shadow:0 2px 8px var(--shadow)}
+        body.rtl .sidebar-toggle{left:auto;right:15px}
+        
+        @media(max-width:768px){
+            .sidebar{transform:translateX(-100%)}
+            body.rtl .sidebar{transform:translateX(100%)}
+            .sidebar.show{transform:translateX(0)}
+            .sidebar-toggle{display:block}
+        }
+
+        /* THEME TOGGLE */
+        .theme-toggle{position:fixed;top:60px;right:12px;z-index:1001;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:25px;padding:6px;display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px var(--shadow);transition:background-color .3s}
+        body.rtl .theme-toggle{right:auto;left:12px}
+        .theme-toggle-btn{background:transparent;border:none;padding:6px 12px;border-radius:18px;cursor:pointer;font-size:1.1rem;transition:.3s}
+        .theme-toggle-btn.active{background:var(--coral);transform:scale(1.1)}
+
+        .lang-toggle{position:fixed;top:12px;right:12px;z-index:1001;display:flex;background:var(--bg-secondary);border-radius:25px;padding:4px;box-shadow:0 3px 15px var(--shadow);transition:background-color .3s}
+        body.rtl .lang-toggle{right:auto;left:12px}
+        .lang-btn{padding:8px 16px;border:none;border-radius:20px;font-weight:600;cursor:pointer;background:transparent;font-family:inherit;transition:.3s}
+        .lang-btn.active{background:linear-gradient(135deg,var(--coral),var(--deep-coral));color:#fff}
+
+        /* Hide old header */
+        header{display:none}
+
+        /* Hide only the OLD nav outside sidebar */
+        body > nav{display:none}
+        .nav-wrap{display:none}
+        
+        /* Show sidebar nav */
+        .sidebar-nav{display:block!important}
+        
+        /* CONTENT WRAPPER */
+        .content-wrapper{flex:1;margin-left:140px;transition:margin-left .3s}
+        body.rtl .content-wrapper{margin-left:0;margin-right:140px}
+        @media(max-width:768px){
+            .content-wrapper{margin-left:0}
+            body.rtl .content-wrapper{margin-right:0}
+        }
+        
+        /* SIDEBAR NAV BUTTONS */
+        .sidebar .nav-btn{width:100%;padding:10px 8px;border:none;border-radius:0;font-family:inherit;font-weight:600;font-size:.75rem;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.3s;background:var(--bg-secondary);color:var(--text-primary);border-left:3px solid transparent}
+        body.rtl .sidebar .nav-btn{text-align:center;border-left:none;border-right:3px solid transparent}
+        .sidebar .nav-btn:hover{background:var(--cream)}
+        .sidebar .nav-btn.active{background:linear-gradient(135deg,var(--peach),#FFE8D6);border-left-color:var(--coral);color:var(--deep-coral)}
+        body.rtl .sidebar .nav-btn.active{border-left-color:transparent;border-right-color:var(--coral)}
+        .sidebar .nav-btn span{font-size:.65rem;line-height:1.2;text-align:center}
+        
+        /* Color indicators removed from sidebar buttons */
+        .n1,.n2,.n3,.n4,.n5,.n6,.n7,.n8,.n9,.n10{background:transparent!important}
+        .sidebar .n1,.sidebar .n2,.sidebar .n3,.sidebar .n4,.sidebar .n5,.sidebar .n6,.sidebar .n7,.sidebar .n8,.sidebar .n9,.sidebar .n10{background:#fff!important;color:var(--navy)!important}
+        .sidebar .n1.active,.sidebar .n2.active,.sidebar .n3.active,.sidebar .n4.active,.sidebar .n5.active,.sidebar .n6.active,.sidebar .n7.active,.sidebar .n8.active,.sidebar .n9.active,.sidebar .n10.active{background:linear-gradient(135deg,var(--peach),#FFE8D6)!important;color:var(--deep-coral)!important}
+        
+        /* PROFILE BUTTON IN SIDEBAR */
+        .sidebar-profile-btn{width:100%;padding:10px 8px;background:linear-gradient(135deg,#FFF0F5,#FFE4EC);border:none;border-bottom:2px solid #FFD6E8;cursor:pointer;transition:.3s;text-align:center;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;border-left:3px solid transparent}
+        body.rtl .sidebar-profile-btn{text-align:center;border-left:none;border-right:3px solid transparent}
+        .sidebar-profile-btn:hover{background:linear-gradient(135deg,#FFE4EC,#FFD6E8)}
+        .sidebar-profile-btn.active{background:linear-gradient(135deg,var(--coral),var(--deep-coral));color:#fff;border-left-color:var(--deep-coral)}
+        body.rtl .sidebar-profile-btn.active{border-left-color:transparent;border-right-color:var(--deep-coral)}
+        .sidebar-profile-info{flex:1;min-width:0;text-align:center}
+        .sidebar-profile-name{font-weight:700;font-size:.7rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;margin:0 auto}
+        .sidebar-profile-details{font-size:.6rem;opacity:.8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;margin:0 auto}
+        .sidebar-profile-icon{font-size:1.5rem;flex-shrink:0}
+
+        main{max-width:1050px;margin:0 auto;padding:25px 15px}
+        .section{display:none;animation:fadeIn .4s}
+        .section.active{display:block}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        .sec-header{text-align:center;margin-bottom:22px}
+        .sec-header h2{font-size:1.6rem;margin-bottom:6px}
+
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-bottom:20px}
+        .card{background:var(--bg-secondary);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px var(--shadow);transition:background-color .3s,box-shadow .3s;border:1px solid var(--border-color)}
+        .card-head{padding:14px;display:flex;align-items:center;gap:10px}
+        .card-head.breast{background:linear-gradient(135deg,var(--peach),var(--coral))}
+        .card-head.formula{background:linear-gradient(135deg,var(--sky),#a8d5e5)}
+        .card-head.solid{background:linear-gradient(135deg,var(--mint),#a8d5b8)}
+        .card-head.vitamin{background:linear-gradient(135deg,#FFF3E0,#FFCC80)}
+        .card-head.iron{background:linear-gradient(135deg,#FFEBEE,#FFCDD2)}
+        .card-head.sleep{background:linear-gradient(135deg,#E8DFF5,#C5B3E6)}
+        .card-head.diaper{background:linear-gradient(135deg,#E1F5FE,#B3E5FC)}
+        .card-head.fever{background:linear-gradient(135deg,#FFF9C4,#FFF59D)}
+        .card-icon{width:42px;height:42px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+        .card-title{font-size:1.05rem;font-weight:700}
+        .card-body{padding:14px}
+        .card-body ul{list-style:none}
+        .card-body li{padding:7px 0 7px 22px;position:relative;border-bottom:1px solid #f0f0f0}
+        body.rtl .card-body li{padding-left:0;padding-right:22px}
+        .card-body li:last-child{border:none}
+        .card-body li::before{content:'✓';position:absolute;left:0;color:var(--forest);font-weight:700}
+        body.rtl .card-body li::before{left:auto;right:0}
+
+        .alert-box{border-radius:14px;padding:18px;margin:18px 0;display:flex;gap:14px;align-items:flex-start}
+        .alert-box.vitamin{background:linear-gradient(135deg,#FFF8E1,#FFE082);border:3px solid var(--vitamin)}
+        .alert-box.iron{background:linear-gradient(135deg,#FFEBEE,#FFCDD2);border:3px solid var(--iron)}
+        .alert-box.critical{background:linear-gradient(135deg,#FFEBEE,#FFCDD2);border:3px solid #B71C1C}
+        .alert-icon{width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+        .alert-box h3{font-size:1.1rem;margin-bottom:6px}
+
+        /* SLEEP POSITIONS */
+        .sleep-demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}
+        .sleep-option{background:#fff;border-radius:12px;padding:18px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+        .sleep-option.safe{border:3px solid #4CAF50}
+        .sleep-option.unsafe{border:3px solid var(--alert)}
+        .sleep-visual{font-size:80px;margin:10px 0}
+        .sleep-label{font-weight:700;font-size:1.1rem;margin:10px 0}
+        .sleep-status{padding:6px 14px;border-radius:15px;font-weight:600;display:inline-block;margin-top:8px}
+        .sleep-status.safe{background:#4CAF50;color:#fff}
+        .sleep-status.unsafe{background:var(--alert);color:#fff}
+
+        .info-box{background:linear-gradient(135deg,var(--sky),#D4E8F5);border-radius:10px;padding:14px;margin:14px 0;display:flex;gap:10px}
+        .info-box.warn{background:linear-gradient(135deg,#FFF3E0,#FFE0B2)}
+        .info-box.tip{background:linear-gradient(135deg,var(--mint),#B8DFBE)}
+        .info-box.critical{background:linear-gradient(135deg,#FFEBEE,#FFCDD2);border:2px solid var(--alert)}
+        .info-icon{width:34px;height:34px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+
+        /* FEVER GUIDE */
+        .temp-scale{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+        .temp-range{padding:14px;border-radius:10px;margin-bottom:10px;border-left:5px solid;display:flex;align-items:center;gap:12px}
+        body.rtl .temp-range{border-left:none;border-right:5px solid}
+        .temp-range.normal{background:#E8F5E9;border-color:#4CAF50}
+        .temp-range.low{background:#FFF9C4;border-color:#FBC02D}
+        .temp-range.moderate{background:#FFE0B2;border-color:#FF9800}
+        .temp-range.high{background:#FFCDD2;border-color:#F44336}
+        .temp-icon{font-size:28px;flex-shrink:0}
+        .temp-info{flex:1}
+        .temp-value{font-weight:700;font-size:1.1rem}
+        .temp-action{font-size:.9rem;margin-top:4px}
+
+        /* GROWTH CHART */
+        .growth-tracker{background:#fff;border-radius:14px;padding:22px;margin:20px 0;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+        .growth-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+        .input-group{display:flex;flex-direction:column;gap:6px}
+        .input-group label{font-weight:600;font-size:.9rem}
+        .input-group input,.input-group select{padding:10px;border:2px solid #ddd;border-radius:8px;font-family:inherit;font-size:.95rem}
+        .input-group input:focus,.input-group select:focus{outline:none;border-color:var(--coral)}
+        .growth-btn{background:linear-gradient(135deg,var(--growth),#5FA896);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s}
+        .growth-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+        .growth-result{margin-top:20px;padding:16px;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:10px;display:none}
+        .growth-result.show{display:block}
+
+        /* TEETHING */
+        .teeth-timeline{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0}
+        .tooth-card{background:#fff;border-radius:12px;padding:16px;text-align:center;min-width:140px;box-shadow:0 2px 12px rgba(0,0,0,.06);border:2px solid var(--lavender);transition:.3s}
+        .tooth-card:hover{transform:translateY(-3px);box-shadow:0 4px 16px rgba(0,0,0,.1)}
+        .tooth-icon{font-size:36px;margin:8px 0}
+        .tooth-age{font-weight:700;color:var(--deep-coral);font-size:.9rem}
+        .tooth-name{font-size:.85rem;color:#666;margin-top:4px}
+
+        /* EXPORT BUTTONS */
+        .export-btns{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;justify-content:center}
+        .export-btn{padding:12px 20px;border:none;border-radius:10px;font-family:inherit;font-weight:700;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:8px;min-height:48px}
+        .export-btn.pdf{background:linear-gradient(135deg,var(--alert),#D32F2F);color:#fff}
+        .export-btn.print{background:linear-gradient(135deg,var(--navy),#2C2F48);color:#fff}
+        .export-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+
+        /* CHILD PROFILE SELECTOR */
+        .profile-selector{background:#fff;border-radius:14px;padding:16px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+        .profile-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+        .profile-tab{padding:10px 16px;border:2px solid var(--coral);border-radius:18px;background:#fff;font-family:inherit;font-weight:600;cursor:pointer;transition:.3s;white-space:nowrap;min-height:44px;position:relative}
+        .profile-tab.active{background:var(--coral);color:#fff}
+        .add-profile{background:var(--mint);border-color:var(--mint);color:var(--forest)}
+        .edit-profile-btn{position:absolute;top:2px;right:2px;background:rgba(255,255,255,.8);border:none;border-radius:50%;width:20px;height:20px;font-size:12px;cursor:pointer;display:none}
+        .profile-tab:hover .edit-profile-btn{display:block}
+
+        /* PROFILE MODAL */
+        .profile-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center}
+        .profile-modal.show{display:flex}
+        .profile-modal-content{background:#fff;border-radius:16px;padding:30px;max-width:500px;width:90%;max-height:85vh;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:modalSlideIn .3s}
+        @keyframes modalSlideIn{from{transform:translateY(-50px);opacity:0}to{transform:translateY(0);opacity:1}}
+        .profile-modal h3{margin-bottom:20px;color:var(--navy);font-size:1.3rem}
+        .profile-form-grid{display:grid;gap:15px}
+        .profile-field{display:flex;flex-direction:column;gap:5px}
+        .profile-field label{font-weight:600;font-size:.9rem;color:var(--navy)}
+        .profile-field input,.profile-field select{padding:10px;border:2px solid #ddd;border-radius:8px;font-family:inherit;font-size:.95rem}
+        .profile-field input:focus,.profile-field select:focus{outline:none;border-color:var(--coral)}
+        .profile-actions{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+        .profile-save-btn{background:linear-gradient(135deg,var(--coral),var(--deep-coral));color:#fff;border:none;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s}
+        .profile-save-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+        .profile-cancel-btn{background:#e0e0e0;color:var(--navy);border:none;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s}
+        .profile-cancel-btn:hover{background:#d0d0d0}
+        .profile-delete-btn{background:linear-gradient(135deg,var(--alert),#D32F2F);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:.3s;margin-right:auto}
+        .profile-delete-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+
+        .tabs{display:flex;background:#fff;border-radius:22px;padding:4px;box-shadow:0 3px 12px rgba(0,0,0,.07);margin-bottom:18px;overflow-x:auto}
+        .tab-btn{flex:1;min-width:90px;padding:9px 14px;border:none;border-radius:18px;background:transparent;font-family:inherit;font-weight:600;cursor:pointer;transition:.3s}
+        .tab-btn.active{background:linear-gradient(135deg,var(--coral),var(--deep-coral));color:#fff}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+
+        /* BREASTFEEDING POSITIONS */
+        .pos-demo{background:#fff;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+        .pos-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+        .pos-tab{padding:9px 16px;border:2px solid var(--lavender);border-radius:18px;background:#fff;font-family:inherit;font-weight:600;cursor:pointer;transition:.3s}
+        .pos-tab.active{background:var(--lavender);color:#9B7AA0}
+        .pos-content{display:none}
+        .pos-content.active{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+        @media(max-width:680px){.pos-content.active{grid-template-columns:1fr}}
+        .pos-illus{background:linear-gradient(135deg,var(--peach),var(--lavender));border-radius:14px;padding:22px;text-align:center;min-height:230px;display:flex;align-items:center;justify-content:center}
+        .pos-steps ol{padding-left:18px}
+        body.rtl .pos-steps ol{padding-left:0;padding-right:18px}
+        .pos-steps li{padding:7px 0}
+
+        /* SVG Animations */
+        @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+        @keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+        @keyframes heartbeat{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.2);opacity:1}}
+        @keyframes floatZ{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+        .sway{animation:sway 4s ease-in-out infinite;transform-origin:center}
+        .breath{animation:breath 3s ease-in-out infinite}
+        .heart{animation:heartbeat 1.5s ease-in-out infinite}
+        .zzz{animation:floatZ 2s ease-in-out infinite}
+        .zzz:nth-child(2){animation-delay:.5s}
+        .zzz:nth-child(3){animation-delay:1s}
+
+        /* FOOD TIMELINE */
+        .food-sec{background:#fff;border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 4px 18px rgba(0,0,0,.07);border-left:4px solid var(--forest)}
+        body.rtl .food-sec{border-left:none;border-right:4px solid var(--forest)}
+        .food-age{display:inline-block;padding:7px 18px;background:linear-gradient(135deg,var(--mint),var(--forest));color:#fff;border-radius:18px;font-weight:700;margin-bottom:12px}
+        .food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px}
+        .food-item{background:var(--cream);border-radius:10px;padding:10px 6px;text-align:center}
+        .food-emoji{font-size:1.8rem;margin-bottom:4px}
+        .food-name{font-size:.75rem;font-weight:600}
+
+        /* VACCINES */
+        .country-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+        .country-btn{padding:11px 26px;border:3px solid transparent;border-radius:12px;font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:8px}
+        .country-btn.egypt{background:linear-gradient(135deg,#FFF8E1,#FFE082);color:#5D4037}
+        .country-btn.saudi{background:linear-gradient(135deg,#E8F5E9,#A5D6A7);color:#1B5E20}
+        .country-btn.active{transform:scale(1.05);box-shadow:0 5px 18px rgba(0,0,0,.14)}
+        .country-btn.egypt.active{border-color:#C09853}
+        .country-btn.saudi.active{border-color:#006C35}
+        .vax-content{display:none}
+        .vax-content.active{display:block}
+
+        .progress-box{background:#fff;border-radius:10px;padding:14px;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.07)}
+        .progress-header{display:flex;justify-content:space-between;margin-bottom:8px}
+        .progress-bar{height:11px;background:#e0e0e0;border-radius:6px;overflow:hidden}
+        .progress-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--forest));border-radius:6px;transition:width .4s}
+
+        .check-card{background:#fff;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+        .age-badge{display:inline-block;padding:6px 14px;border-radius:18px;font-weight:700;margin-bottom:12px}
+        .age-badge.egypt{background:linear-gradient(135deg,#FFF8E1,#FFE082);color:#5D4037}
+        .age-badge.saudi{background:linear-gradient(135deg,#E8F5E9,#A5D6A7);color:#1B5E20}
+
+        .vax-item{display:flex;align-items:flex-start;gap:10px;padding:11px;margin:7px 0;background:#f8f9fa;border-radius:9px;cursor:pointer;transition:.3s}
+        .vax-item:hover{background:#e9ecef}
+        .vax-item.checked{background:linear-gradient(135deg,#E8F5E9,#C8E6C9)}
+        .vax-check{width:22px;height:22px;border:3px solid #ccc;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s;color:#fff;font-size:12px}
+        .vax-item.checked .vax-check{background:var(--forest);border-color:var(--forest)}
+        .vax-item.checked .vax-check::after{content:'✓'}
+        .vax-name{font-weight:700;color:var(--navy)}
+        .vax-name-ar{color:#666;font-size:.88rem}
+        .vax-date{margin-top:6px}
+        .vax-date input{padding:5px 9px;border:2px solid #e0e0e0;border-radius:5px;font-family:inherit}
+
+        /* EMERGENCY */
+        .emerg-card{background:linear-gradient(135deg,#FFF5F5,#FFE8E8);border:3px solid var(--alert);border-radius:14px;padding:18px;margin:18px 0}
+        .emerg-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+        .emerg-icon{width:46px;height:46px;background:var(--alert);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;animation:pulse 2s infinite}
+        .emerg-title{font-size:1.25rem;color:var(--alert);font-weight:700}
+        .symptom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+        .symptom-card{background:#fff;border-radius:9px;padding:10px;display:flex;gap:8px}
+        .action-steps{background:#fff;border-radius:10px;padding:14px;margin-top:12px}
+        .action-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f0f0f0}
+        .action-step:last-child{border:none}
+        .step-num{width:26px;height:26px;background:var(--alert);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+
+        /* MILESTONES */
+        .mile-card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.07);display:flex;gap:14px}
+        .mile-age{width:54px;height:54px;background:linear-gradient(135deg,var(--coral),var(--deep-coral));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;text-align:center;flex-shrink:0}
+        .mile-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+        .chip{padding:4px 10px;background:var(--cream);border-radius:12px;font-size:.78rem}
+
+        .print-btn{position:fixed;bottom:18px;right:18px;padding:11px 18px;background:var(--navy);color:#fff;border:none;border-radius:22px;font-family:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:100}
+        body.rtl .print-btn{right:auto;left:18px}
+
+        footer{background:var(--navy);color:#fff;padding:28px 18px;text-align:center;margin-top:35px}
+        footer p{margin-bottom:8px;opacity:.9}
+        .disclaimer{font-size:.78rem;opacity:.7}
+
+        /* PRINT STYLES */
+        @media print{
+            /* Hide interactive elements */
+            nav,.lang-toggle,.print-btn,.export-btns,.profile-selector,.growth-btn{display:none!important}
+            
+            /* Show all sections */
+            .section{display:block!important;page-break-after:always}
+            .section:last-child{page-break-after:auto}
+            
+            /* Reset background colors for ink saving */
+            body{background:#fff!important}
+            .card,.emerg-card,.timeline-item,.check-card,.mile-card,.tooth-card,.growth-tracker,.pos-demo,.sleep-option,.food-sec{page-break-inside:avoid;background:#fff!important}
+            
+            /* Keep borders visible */
+            .card,.check-card,.emerg-card{border:1px solid #ddd!important}
+            .alert-box,.info-box{border:2px solid #666!important}
+            .alert-box.critical{border:2px solid #000!important}
+            
+            /* Simplify gradients for print */
+            .card-head,.age-badge,.food-age,.country-btn{background:#f5f5f5!important;color:#000!important;border-bottom:2px solid #333!important}
+            
+            /* Ensure text is black */
+            body,h1,h2,h3,h4,p,li,span,div{color:#000!important}
+            .temp-value,.temp-action,.tooth-age,.vax-name{color:#000!important}
+            
+            /* Remove animations */
+            *{animation:none!important;transition:none!important}
+            
+            /* SVG and visual elements */
+            .pos-svg,.pos-visual{max-width:400px;margin:10px auto}
+            .sleep-demo,.teeth-timeline,.food-grid{display:grid!important}
+            
+            /* Make checkboxes printable */
+            .vax-check{border:2px solid #000!important}
+            .vax-item.checked .vax-check::after{content:'✓'!important;color:#000!important}
+            
+            /* Vaccination dates */
+            .vax-date input{border:1px solid #000!important;padding:4px!important}
+            
+            /* Page headers */
+            h2{border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:16px}
+            
+            /* Spacing */
+            .card{margin-bottom:12px}
+            .grid{gap:10px}
+            
+            /* Font sizes for readability */
+            body{font-size:11pt;line-height:1.4}
+            h1{font-size:18pt}
+            h2{font-size:16pt}
+            h3,h4{font-size:13pt}
+            
+            /* Footer on every page */
+            footer{position:fixed;bottom:0;width:100%;border-top:1px solid #000;padding:8px;font-size:9pt;background:#fff}
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Toggle -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Menu</button>
+    
+    <div class="lang-toggle" role="group" aria-label="Language selection">
+        <button class="lang-btn active" onclick="setLang('en')" id="btn-en" aria-label="Switch to English" aria-pressed="true">English</button>
+        <button class="lang-btn" onclick="setLang('ar')" id="btn-ar" aria-label="Switch to Arabic" aria-pressed="false">العربية</button>
+    </div>
+
+    <div class="theme-toggle" role="group" aria-label="Theme selection">
+        <button class="theme-toggle-btn active" onclick="setTheme('light')" id="btn-light" aria-label="Light mode" title="Light mode">☀️</button>
+        <button class="theme-toggle-btn" onclick="setTheme('dark')" id="btn-dark" aria-label="Dark mode" title="Dark mode">🌙</button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>👶 Baby Care Guide</h1>
+            <p class="subtitle" data-en="Complete guide from birth to 2 years" data-ar="دليل شامل من الولادة حتى عامين">Complete guide from birth to 2 years</p>
+        </div>
+
+        <nav class="sidebar-nav" role="navigation" aria-label="Main navigation">
+            <!-- Profile Section -->
+            <button class="sidebar-profile-btn active" onclick="showSec('profile')" id="profileNavBtn" title="Child Profile">
+                <span class="sidebar-profile-icon">👤</span>
+                <div class="sidebar-profile-info">
+                    <span class="sidebar-profile-name" id="sidebarProfileName" data-en="Profile" data-ar="الملف">Profile</span>
+                </div>
+            </button>
+
+            <!-- Navigation Buttons -->
+            <button class="nav-btn n1" onclick="showSec('feeding')" role="tab" aria-selected="false" aria-controls="feeding" tabindex="-1" title="Feeding">
+                🍼 <span data-en="Feeding" data-ar="التغذية">Feeding</span>
+            </button>
+            <button class="nav-btn n2" onclick="showSec('positions')" role="tab" aria-selected="false" aria-controls="positions" tabindex="-1" title="Breastfeeding">
+                🤱 <span data-en="Feeding" data-ar="الرضاعة">Feeding</span>
+            </button>
+            <button class="nav-btn n3" onclick="showSec('solids')" role="tab" aria-selected="false" aria-controls="solids" tabindex="-1" title="Solid Foods">
+                🥕 <span data-en="Solids" data-ar="طعام">Solids</span>
+            </button>
+            <button class="nav-btn n4" onclick="showSec('vaccines')" role="tab" aria-selected="false" aria-controls="vaccines" tabindex="-1" title="Vaccines">
+                💉 <span data-en="Vaccines" data-ar="تطعيمات">Vaccines</span>
+            </button>
+            <button class="nav-btn n7" onclick="showSec('sleep')" role="tab" aria-selected="false" aria-controls="sleep" tabindex="-1" title="Sleep">
+                😴 <span data-en="Sleep" data-ar="النوم">Sleep</span>
+            </button>
+            <button class="nav-btn n8" onclick="showSec('diapering')" role="tab" aria-selected="false" aria-controls="diapering" tabindex="-1" title="Daily Care">
+                🧷 <span data-en="Care" data-ar="عناية">Care</span>
+            </button>
+            <button class="nav-btn n5" onclick="showSec('emergency')" role="tab" aria-selected="false" aria-controls="emergency" tabindex="-1" title="Emergency">
+                ⚠️ <span data-en="Emergency" data-ar="طوارئ">Emergency</span>
+            </button>
+            <button class="nav-btn n6" onclick="showSec('development')" role="tab" aria-selected="false" aria-controls="development" tabindex="-1" title="Development">
+                🌟 <span data-en="Growth" data-ar="نمو">Growth</span>
+            </button>
+            <button class="nav-btn n9" onclick="showSec('growth')" role="tab" aria-selected="false" aria-controls="growth" tabindex="-1" title="Growth Tracking">
+                📊 <span data-en="Track" data-ar="متابعة">Track</span>
+            </button>
+            <button class="nav-btn n10" onclick="showSec('teething')" role="tab" aria-selected="false" aria-controls="teething" tabindex="-1" title="Teething">
+                🦷 <span data-en="Teeth" data-ar="أسنان">Teeth</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Old header and nav hidden -->
+    <header role="banner" style="display:none">
+        <h1 data-en="👶 Baby Care Guide" data-ar="👶 دليل رعاية الطفل">👶 Baby Care Guide</h1>
+        <p class="subtitle" data-en="Complete guide from birth to 2 years" data-ar="دليل شامل من الولادة حتى عامين">Complete guide from birth to 2 years</p>
+    </header>
+
+    <nav role="navigation" aria-label="Main navigation" style="display:none">
+        <div class="nav-wrap" role="tablist">
+            <button class="nav-btn n1 active" onclick="showSec('feeding')" role="tab" aria-selected="true" aria-controls="feeding" tabindex="0">🍼 <span data-en="Feeding" data-ar="التغذية">Feeding</span></button>
+            <button class="nav-btn n2" onclick="showSec('positions')" role="tab" aria-selected="false" aria-controls="positions" tabindex="-1">🤱 <span data-en="Breastfeeding Positions" data-ar="وضعيات الرضاعة">Breastfeeding Positions</span></button>
+            <button class="nav-btn n3" onclick="showSec('solids')" role="tab" aria-selected="false" aria-controls="solids" tabindex="-1">🥕 <span data-en="Solid Foods" data-ar="الأطعمة الصلبة">Solid Foods</span></button>
+            <button class="nav-btn n4" onclick="showSec('vaccines')" role="tab" aria-selected="false" aria-controls="vaccines" tabindex="-1">💉 <span data-en="Vaccines" data-ar="التطعيمات">Vaccines</span></button>
+            <button class="nav-btn n7" onclick="showSec('sleep')" role="tab" aria-selected="false" aria-controls="sleep" tabindex="-1">😴 <span data-en="Sleep" data-ar="النوم">Sleep</span></button>
+            <button class="nav-btn n8" onclick="showSec('diapering')" role="tab" aria-selected="false" aria-controls="diapering" tabindex="-1">🧷 <span data-en="Daily Care" data-ar="العناية اليومية">Daily Care</span></button>
+            <button class="nav-btn n5" onclick="showSec('emergency')" role="tab" aria-selected="false" aria-controls="emergency" tabindex="-1">⚠️ <span data-en="Emergency" data-ar="الطوارئ">Emergency</span></button>
+            <button class="nav-btn n6" onclick="showSec('development')" role="tab" aria-selected="false" aria-controls="development" tabindex="-1">🌟 <span data-en="Development" data-ar="النمو">Development</span></button>
+            <button class="nav-btn n9" onclick="showSec('growth')" role="tab" aria-selected="false" aria-controls="growth" tabindex="-1">📊 <span data-en="Growth" data-ar="النمو البدني">Growth</span></button>
+            <button class="nav-btn n10" onclick="showSec('teething')" role="tab" aria-selected="false" aria-controls="teething" tabindex="-1">🦷 <span data-en="Teething" data-ar="التسنين">Teething</span></button>
+        </div>
+    </nav>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="content-wrapper">
+        <main role="main" id="main-content">
+            
+            <!-- ========== PROFILE SECTION ========== -->
+            <section id="profile" class="section active">
+                <div class="sec-header">
+                    <h2 data-en="👤 Children Profiles" data-ar="👤 ملفات الأطفال">👤 Children Profiles</h2>
+                    <p data-en="Manage your children's information" data-ar="إدارة معلومات أطفالك">Manage your children's information</p>
+                </div>
+
+                <div class="info-box tip" style="margin-bottom:20px">
+                    <div class="info-icon">💡</div>
+                    <div>
+                        <strong data-en="Track Multiple Children:" data-ar="تتبع عدة أطفال:">Track Multiple Children:</strong>
+                        <span data-en="Add profiles for each child with their name, date of birth, medical info, and more. Vaccination records and growth data are stored separately for each child." data-ar="أضف ملفات لكل طفل مع الاسم وتاريخ الميلاد والمعلومات الطبية. سجلات التطعيم والنمو محفوظة بشكل منفصل">Add profiles for each child with their name, date of birth, medical info, and more. Vaccination records are stored separately for each child.</span>
+                    </div>
+                </div>
+
+                <!-- PROFILE SELECTOR -->
+                <div class="profile-selector">
+                    <div class="profile-tabs" id="profileTabs">
+                        <button class="profile-tab active" onclick="switchProfile(0)" data-profile="0">
+                            <span data-en="Child 1" data-ar="طفل ١">Child 1</span>
+                            <button class="edit-profile-btn" onclick="event.stopPropagation();editProfile(0)" title="Edit">✏️</button>
+                        </button>
+                        <button class="profile-tab add-profile" onclick="addProfile()">
+                            <span data-en="+ Add Child" data-ar="+ أضف طفل">+ Add Child</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Current Profile Display -->
+                <div id="currentProfileDisplay" class="card" style="margin-top:20px">
+                    <div class="card-head" style="background:linear-gradient(135deg,#FFF0F5,#FFE4EC)">
+                        <div class="card-icon">👶</div>
+                        <div class="card-title" id="displayProfileName">Child 1</div>
+                    </div>
+                    <div class="card-body">
+                        <div id="profileDetailsContent"></div>
+                        <button class="profile-save-btn" style="margin-top:15px" onclick="editProfile(currentProfile)">
+                            <span data-en="✏️ Edit Profile" data-ar="✏️ تعديل الملف">✏️ Edit Profile</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="info-box tip" style="margin-bottom:25px;display:none" id="printInfoBox">
+            <div class="info-icon">🖨️</div>
+            <div>
+                <strong data-en="Print this Guide:" data-ar="اطبعي هذا الدليل:">Print this Guide:</strong>
+                <span data-en="Click the print button (bottom right) to get a printer-friendly version. All sections will print automatically with checkboxes for vaccination tracking. Save paper by printing only needed sections!" data-ar="اضغطي زر الطباعة (أسفل اليمين) للحصول على نسخة جاهزة للطباعة. جميع الأقسام ستُطبع تلقائياً مع مربعات للتطعيمات">Click the print button (bottom right) to get a printer-friendly version. All sections will print with checkboxes for vaccination tracking.</span>
+            </div>
+        </div>
+
+        <!-- PROFILE MODAL -->
+        <div class="profile-modal" id="profileModal">
+            <div class="profile-modal-content">
+                <h3 id="modalTitle" data-en="Child Profile" data-ar="ملف الطفل">Child Profile</h3>
+                <form id="profileForm" class="profile-form-grid" onsubmit="event.preventDefault();saveProfile()">
+                    
+                    <!-- Photo Upload -->
+                    <div class="profile-field" style="grid-column:1/-1;text-align:center">
+                        <div class="profile-photo-wrapper">
+                            <img id="profilePhotoPreview" src="" alt="Child photo" style="display:none;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto;border:4px solid var(--coral)">
+                            <div id="profilePhotoPlaceholder" style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--peach),var(--lavender));display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:3rem;border:4px solid var(--coral)">👶</div>
+                        </div>
+                        <input type="file" id="childPhoto" accept="image/*" style="display:none" onchange="previewPhoto(event)">
+                        <button type="button" class="profile-save-btn" style="margin-top:10px;padding:8px 16px;font-size:.85rem" onclick="document.getElementById('childPhoto').click()">
+                            <span data-en="📷 Upload Photo" data-ar="📷 رفع صورة">📷 Upload Photo</span>
+                        </button>
+                        <button type="button" id="removePhotoBtn" class="profile-cancel-btn" style="margin-top:5px;padding:6px 12px;font-size:.75rem;display:none" onclick="removePhoto()">
+                            <span data-en="Remove Photo" data-ar="حذف الصورة">Remove Photo</span>
+                        </button>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label for="childName"><span data-en="Child Name" data-ar="اسم الطفل">Child Name</span> *</label>
+                        <input type="text" id="childName" required placeholder="e.g., Ahmed, Sara">
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label for="childSex"><span data-en="Sex" data-ar="الجنس">Sex</span> *</label>
+                        <select id="childSex" required>
+                            <option value="">Select / اختر</option>
+                            <option value="male">Male / ذكر</option>
+                            <option value="female">Female / أنثى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label for="childDOB"><span data-en="Date of Birth" data-ar="تاريخ الميلاد">Date of Birth</span> *</label>
+                        <input type="date" id="childDOB" required>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label for="childBlood"><span data-en="Blood Group" data-ar="فصيلة الدم">Blood Group</span></label>
+                        <select id="childBlood">
+                            <option value="">Select / اختر</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label for="childWeight"><span data-en="Birth Weight (kg)" data-ar="الوزن عند الولادة (كجم)">Birth Weight (kg)</span></label>
+                        <input type="number" id="childWeight" step="0.01" placeholder="e.g., 3.5">
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label for="childLength"><span data-en="Birth Length (cm)" data-ar="الطول عند الولادة (سم)">Birth Length (cm)</span></label>
+                        <input type="number" id="childLength" step="0.1" placeholder="e.g., 50">
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label for="childAllergies"><span data-en="Known Allergies" data-ar="الحساسية المعروفة">Known Allergies</span></label>
+                        <input type="text" id="childAllergies" placeholder="e.g., Peanuts, Eggs">
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label for="childNotes"><span data-en="Medical Notes" data-ar="ملاحظات طبية">Medical Notes</span></label>
+                        <input type="text" id="childNotes" placeholder="Any special medical notes">
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button type="button" class="profile-delete-btn" id="deleteProfileBtn" onclick="deleteProfile()" style="display:none">
+                            <span data-en="Delete Profile" data-ar="حذف الملف">Delete Profile</span>
+                        </button>
+                        <button type="button" class="profile-cancel-btn" onclick="closeProfileModal()">
+                            <span data-en="Cancel" data-ar="إلغاء">Cancel</span>
+                        </button>
+                        <button type="submit" class="profile-save-btn">
+                            <span data-en="Save" data-ar="حفظ">Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== FEEDING ========== -->
+        <section id="feeding" class="section active">
+            <div class="sec-header">
+                <h2 data-en="🍼 Baby Feeding Guide" data-ar="🍼 دليل تغذية الطفل">🍼 Baby Feeding Guide</h2>
+            </div>
+
+            <!-- VITAMIN D -->
+            <div class="alert-box vitamin">
+                <div class="alert-icon">☀️</div>
+                <div>
+                    <h3 data-en="☀️ Vitamin D – From DAY ONE!" data-ar="☀️ فيتامين د – من اليوم الأول!">☀️ Vitamin D – From DAY ONE!</h3>
+                    <p data-en="ALL babies need 400 IU of Vitamin D daily starting from BIRTH (breastfed AND formula-fed)." data-ar="جميع الأطفال يحتاجون ٤٠٠ وحدة من فيتامين د يومياً من الولادة (طبيعي وصناعي).">ALL babies need <strong>400 IU of Vitamin D daily</strong> starting from BIRTH.</p>
+                    <ul style="margin:8px 0 0 18px">
+                        <li data-en="Prevents rickets & strengthens bones" data-ar="يمنع الكساح ويقوي العظام">🦴 Prevents rickets</li>
+                        <li data-en="Supports immune system" data-ar="يدعم المناعة">💪 Supports immune system</li>
+                        <li data-en="Continue until age 1+" data-ar="استمري حتى عمر سنة+">📅 Continue until age 1+</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- IRON -->
+            <div class="alert-box iron">
+                <div class="alert-icon">🩸</div>
+                <div>
+                    <h3 data-en="🩸 Iron Supplement – From 4 MONTHS (Breastfed Babies)" data-ar="🩸 مكمل الحديد – من ٤ أشهر (الرضاعة الطبيعية)">🩸 Iron – From 4 MONTHS (Breastfed)</h3>
+                    <p data-en="Exclusively breastfed babies need iron supplementation starting at 4 months:" data-ar="الأطفال الذين يرضعون طبيعياً فقط يحتاجون الحديد من ٤ أشهر:">Exclusively breastfed babies need iron from <strong>4 months</strong>:</p>
+                    <ul style="margin:8px 0 0 18px">
+                        <li data-en="1 mg/kg/day elemental iron" data-ar="١ ملغ/كغ/يوم حديد">💊 1 mg/kg/day</li>
+                        <li data-en="Crucial for brain development" data-ar="ضروري لنمو الدماغ">🧠 Brain development</li>
+                        <li data-en="Continue until eating iron-rich solids" data-ar="استمري حتى يأكل أطعمة غنية بالحديد">🥩 Until iron-rich solids</li>
+                    </ul>
+                    <p style="margin-top:8px;color:var(--iron);font-weight:600" data-en="✓ Formula-fed: No extra iron needed (formula is fortified)" data-ar="✓ الصناعي: لا حاجة لمكمل (الحليب مدعم)">✓ Formula-fed: No extra iron needed</p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('breast')">🤱 <span data-en="Breastfeeding" data-ar="طبيعية">Breastfeeding</span></button>
+                <button class="tab-btn" onclick="showTab('formula')">🍼 <span data-en="Formula" data-ar="صناعي">Formula</span></button>
+            </div>
+
+            <div id="breast-tab" class="tab-content active">
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-head breast"><div class="card-icon">💝</div><h3 class="card-title" data-en="Benefits" data-ar="الفوائد">Benefits</h3></div>
+                        <div class="card-body"><ul>
+                            <li data-en="Perfect nutrition" data-ar="تغذية مثالية">Perfect nutrition</li>
+                            <li data-en="Antibodies fight infections" data-ar="أجسام مضادة تحارب العدوى">Antibodies fight infections</li>
+                            <li data-en="Reduces SIDS & allergies" data-ar="تقلل الموت المفاجئ والحساسية">Reduces SIDS & allergies</li>
+                            <li data-en="Bonding & comfort" data-ar="ترابط وراحة">Bonding & comfort</li>
+                        </ul></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head breast"><div class="card-icon">📅</div><h3 class="card-title" data-en="Schedule" data-ar="الجدول">Schedule</h3></div>
+                        <div class="card-body"><ul>
+                            <li data-en="0-3 mo: 8-12x/day" data-ar="٠-٣ شهور: ٨-١٢ مرة">0-3 mo: 8-12x/day</li>
+                            <li data-en="3-6 mo: 6-8x/day" data-ar="٣-٦ شهور: ٦-٨ مرات">3-6 mo: 6-8x/day</li>
+                            <li data-en="6+ mo: 4-6x + solids" data-ar="٦+ شهور: ٤-٦ + طعام">6+ mo: 4-6x + solids</li>
+                        </ul></div>
+                    </div>
+                </div>
+                <div class="info-box tip"><div class="info-icon">💡</div><div data-en="Remember: Vitamin D from birth + Iron from 4 months!" data-ar="تذكري: فيتامين د من الولادة + الحديد من ٤ أشهر!">Vitamin D from birth + Iron from 4 months!</div></div>
+            </div>
+
+            <div id="formula-tab" class="tab-content">
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-head formula"><div class="card-icon">🍼</div><h3 class="card-title" data-en="Basics" data-ar="الأساسيات">Basics</h3></div>
+                        <div class="card-body"><ul>
+                            <li data-en="Iron-fortified formula" data-ar="حليب مدعم بالحديد">Iron-fortified formula</li>
+                            <li data-en="Follow instructions exactly" data-ar="اتبعي التعليمات بدقة">Follow instructions exactly</li>
+                            <li data-en="Sterilize bottles" data-ar="عقمي الزجاجات">Sterilize bottles</li>
+                            <li data-en="Never microwave" data-ar="لا تسخني بالميكروويف">Never microwave</li>
+                        </ul></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head formula"><div class="card-icon">📊</div><h3 class="card-title" data-en="Amounts" data-ar="الكميات">Amounts</h3></div>
+                        <div class="card-body"><ul>
+                            <li data-en="0-2 wk: 30-60ml" data-ar="٠-٢ أسبوع: ٣٠-٦٠ مل">0-2 wk: 30-60ml</li>
+                            <li data-en="2 wk-2 mo: 60-120ml" data-ar="٢ أسبوع-٢ شهر: ٦٠-١٢٠">2 wk-2 mo: 60-120ml</li>
+                            <li data-en="2-4 mo: 120-180ml" data-ar="٢-٤ شهور: ١٢٠-١٨٠">2-4 mo: 120-180ml</li>
+                            <li data-en="4-6 mo: 180-240ml" data-ar="٤-٦ شهور: ١٨٠-٢٤٠">4-6 mo: 180-240ml</li>
+                        </ul></div>
+                    </div>
+                </div>
+                <div class="info-box"><div class="info-icon">☀️</div><div data-en="Still need Vitamin D unless drinking 1L/day formula" data-ar="لا يزال يحتاج فيتامين د إلا إذا يشرب ١ لتر يومياً">Still need Vitamin D unless 1L/day formula</div></div>
+            </div>
+        </section>
+
+        <!-- ========== BREASTFEEDING POSITIONS ========== -->
+        <section id="positions" class="section">
+            <div class="sec-header">
+                <h2 data-en="🤱 Breastfeeding Positions" data-ar="🤱 وضعيات الرضاعة الطبيعية">🤱 Breastfeeding Positions</h2>
+                <p data-en="Find what works best for you and baby!" data-ar="اكتشفي الأفضل لكِ ولطفلك!">Find what works best!</p>
+            </div>
+
+            <div class="pos-demo">
+                <div class="pos-tabs">
+                    <button class="pos-tab active" onclick="showPos('cradle')" data-en="Cradle" data-ar="المهد">Cradle</button>
+                    <button class="pos-tab" onclick="showPos('football')" data-en="Football" data-ar="الكرة">Football</button>
+                    <button class="pos-tab" onclick="showPos('laidback')" data-en="Laid-Back" data-ar="الاستلقاء">Laid-Back</button>
+                    <button class="pos-tab" onclick="showPos('side')" data-en="Side-Lying" data-ar="الجانبية">Side-Lying</button>
+                </div>
+
+                <!-- CRADLE -->
+                <div id="cradle-pos" class="pos-content active">
+                    <div class="pos-illus">
+                        <svg viewBox="0 0 180 180" width="160">
+                            <g class="sway">
+                                <ellipse cx="90" cy="135" rx="55" ry="32" fill="#E8D5E4"/>
+                                <circle cx="90" cy="72" r="32" fill="#FFECD2"/>
+                                <path d="M58 68 Q63 46 90 44 Q117 46 122 68" fill="#8B4513"/>
+                                <circle cx="80" cy="70" r="2.5" fill="#3D405B"/><circle cx="100" cy="70" r="2.5" fill="#3D405B"/>
+                                <path d="M85 80 Q90 84 95 80" stroke="#E07A5F" stroke-width="2" fill="none"/>
+                                <g class="breath">
+                                    <path d="M48 118 Q34 132 44 150" stroke="#FFECD2" stroke-width="18" fill="none" stroke-linecap="round"/>
+                                    <ellipse cx="62" cy="135" rx="25" ry="14" fill="#FCB69F"/>
+                                    <circle cx="48" cy="130" r="14" fill="#FFECD2"/>
+                                    <circle cx="44" cy="128" r="2" fill="#3D405B"/><circle cx="52" cy="128" r="2" fill="#3D405B"/>
+                                    <circle cx="40" cy="132" r="3.5" fill="#FCB69F" opacity=".5"/>
+                                </g>
+                                <path class="heart" d="M76 105 C76 101 80 98 84 102 C88 98 92 101 92 105 C92 112 84 116 84 116 C84 116 76 112 76 105" fill="#E07A5F"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="pos-steps">
+                        <h4 style="color:#9B7AA0;margin-bottom:8px" data-en="Cradle Hold:" data-ar="وضعية المهد:">Cradle Hold:</h4>
+                        <ol>
+                            <li data-en="Sit with back support" data-ar="اجلسي مع دعم للظهر">Sit with back support</li>
+                            <li data-en="Baby's head in elbow crook" data-ar="رأس الطفل في ثنية الكوع">Head in elbow crook</li>
+                            <li data-en="Tummy to tummy" data-ar="بطنه لبطنك">Tummy to tummy</li>
+                            <li data-en="Support bottom" data-ar="ادعمي مؤخرته">Support bottom</li>
+                        </ol>
+                        <div class="info-box tip" style="margin-top:10px"><div class="info-icon">💡</div><div data-en="Best for: established breastfeeding" data-ar="الأفضل لـ: الرضاعة المستقرة">Best for: established breastfeeding</div></div>
+                    </div>
+                </div>
+
+                <!-- FOOTBALL -->
+                <div id="football-pos" class="pos-content">
+                    <div class="pos-illus">
+                        <svg viewBox="0 0 180 180" width="160">
+                            <ellipse cx="70" cy="135" rx="45" ry="30" fill="#E8D5E4"/>
+                            <circle cx="70" cy="72" r="32" fill="#FFECD2"/>
+                            <path d="M38 68 Q43 46 70 44 Q97 46 102 68" fill="#8B4513"/>
+                            <circle cx="60" cy="70" r="2.5" fill="#3D405B"/><circle cx="80" cy="70" r="2.5" fill="#3D405B"/>
+                            <path d="M65 80 Q70 84 75 80" stroke="#E07A5F" stroke-width="2" fill="none"/>
+                            <ellipse cx="140" cy="120" rx="30" ry="16" fill="#B8E0F7" opacity=".6"/>
+                            <g class="breath">
+                                <ellipse cx="135" cy="108" rx="14" ry="25" fill="#FCB69F" transform="rotate(18 135 108)"/>
+                                <circle cx="122" cy="100" r="14" fill="#FFECD2"/>
+                                <circle cx="118" cy="98" r="2" fill="#3D405B"/><circle cx="126" cy="98" r="2" fill="#3D405B"/>
+                                <circle cx="115" cy="102" r="3.5" fill="#FCB69F" opacity=".5"/>
+                            </g>
+                            <path d="M100 95 Q115 90 130 98" stroke="#FFECD2" stroke-width="12" fill="none" stroke-linecap="round"/>
+                            <path class="heart" d="M95 75 C95 71 99 68 103 72 C107 68 111 71 111 75 C111 82 103 86 103 86 C103 86 95 82 95 75" fill="#E07A5F"/>
+                        </svg>
+                    </div>
+                    <div class="pos-steps">
+                        <h4 style="color:#9B7AA0;margin-bottom:8px" data-en="Football Hold:" data-ar="وضعية الكرة:">Football Hold:</h4>
+                        <ol>
+                            <li data-en="Tuck baby under arm" data-ar="ضعي الطفل تحت ذراعك">Tuck under arm</li>
+                            <li data-en="Support head with hand" data-ar="ادعمي الرأس بيدك">Support head</li>
+                            <li data-en="Use pillow for height" data-ar="استخدمي وسادة">Use pillow</li>
+                            <li data-en="Legs toward back" data-ar="الساقان للخلف">Legs toward back</li>
+                        </ol>
+                        <div class="info-box tip" style="margin-top:10px"><div class="info-icon">💡</div><div data-en="Best for: C-section, twins" data-ar="الأفضل لـ: القيصرية، التوائم">Best for: C-section, twins</div></div>
+                    </div>
+                </div>
+
+                <!-- LAID-BACK -->
+                <div id="laidback-pos" class="pos-content">
+                    <div class="pos-illus">
+                        <svg viewBox="0 0 180 180" width="160">
+                            <path d="M15 160 Q30 90 70 70 L160 70 Q170 90 175 160" fill="#E8D5E4" opacity=".5"/>
+                            <g class="sway">
+                                <ellipse cx="105" cy="115" rx="60" ry="30" fill="#E8D5E4" transform="rotate(-8 105 115)"/>
+                                <circle cx="48" cy="75" r="26" fill="#FFECD2"/>
+                                <path d="M25 72 Q30 54 48 52 Q66 54 71 72" fill="#8B4513"/>
+                                <circle cx="54" cy="73" r="2" fill="#3D405B"/><circle cx="44" cy="76" r="2" fill="#3D405B"/>
+                                <path d="M46 83 Q50 86 54 83" stroke="#E07A5F" stroke-width="1.5" fill="none"/>
+                                <ellipse cx="35" cy="62" rx="18" ry="10" fill="#B8E0F7" opacity=".5"/>
+                                <g class="breath">
+                                    <ellipse cx="92" cy="102" rx="18" ry="12" fill="#FCB69F" transform="rotate(-8 92 102)"/>
+                                    <circle cx="78" cy="96" r="12" fill="#FFECD2"/>
+                                    <circle cx="74" cy="94" r="1.8" fill="#3D405B"/><circle cx="82" cy="94" r="1.8" fill="#3D405B"/>
+                                    <circle cx="71" cy="98" r="2.5" fill="#FCB69F" opacity=".5"/>
+                                </g>
+                                <path class="heart" d="M60 68 C60 65 63 62 66 65 C69 62 72 65 72 68 C72 73 66 76 66 76 C66 76 60 73 60 68" fill="#E07A5F"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="pos-steps">
+                        <h4 style="color:#9B7AA0;margin-bottom:8px" data-en="Laid-Back Position:" data-ar="وضعية الاستلقاء:">Laid-Back:</h4>
+                        <ol>
+                            <li data-en="Recline at 45°" data-ar="استلقي بزاوية ٤٥°">Recline at 45°</li>
+                            <li data-en="Baby tummy-down on chest" data-ar="الطفل على بطنه فوق صدرك">Baby on chest</li>
+                            <li data-en="Gravity keeps in place" data-ar="الجاذبية تثبته">Gravity helps</li>
+                            <li data-en="Baby self-attaches" data-ar="الطفل يمسك بنفسه">Self-attaches</li>
+                        </ol>
+                        <div class="info-box tip" style="margin-top:10px"><div class="info-icon">💡</div><div data-en="Best for: newborns, skin-to-skin" data-ar="الأفضل لـ: حديثي الولادة">Best for: newborns</div></div>
+                    </div>
+                </div>
+
+                <!-- SIDE-LYING -->
+                <div id="side-pos" class="pos-content">
+                    <div class="pos-illus">
+                        <svg viewBox="0 0 180 180" width="160">
+                            <rect x="8" y="125" width="164" height="35" rx="7" fill="#E8D5E4" opacity=".4"/>
+                            <g class="sway">
+                                <ellipse cx="48" cy="102" rx="26" ry="13" fill="#B8E0F7" opacity=".6"/>
+                                <ellipse cx="98" cy="115" rx="52" ry="22" fill="#E8D5E4"/>
+                                <circle cx="48" cy="96" r="24" fill="#FFECD2"/>
+                                <path d="M26 93 Q30 76 48 74 Q66 76 70 93" fill="#8B4513"/>
+                                <circle cx="56" cy="94" r="2" fill="#3D405B"/><circle cx="45" cy="96" r="2" fill="#3D405B"/>
+                                <path d="M48 103 Q52 106 56 103" stroke="#E07A5F" stroke-width="1.5" fill="none"/>
+                                <g class="breath">
+                                    <ellipse cx="100" cy="113" rx="20" ry="11" fill="#FCB69F"/>
+                                    <circle cx="82" cy="108" r="12" fill="#FFECD2"/>
+                                    <circle cx="86" cy="106" r="1.8" fill="#3D405B"/><circle cx="78" cy="106" r="1.8" fill="#3D405B"/>
+                                    <circle cx="89" cy="110" r="2.5" fill="#FCB69F" opacity=".5"/>
+                                </g>
+                                <text class="zzz" x="125" y="85" fill="#9B7AA0" font-size="10" font-weight="bold">z</text>
+                                <text class="zzz" x="135" y="78" fill="#9B7AA0" font-size="12" font-weight="bold">z</text>
+                                <text class="zzz" x="146" y="70" fill="#9B7AA0" font-size="14" font-weight="bold">z</text>
+                                <path class="heart" d="M65 85 C65 82 68 79 71 82 C74 79 77 82 77 85 C77 90 71 93 71 93 C71 93 65 90 65 85" fill="#E07A5F"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="pos-steps">
+                        <h4 style="color:#9B7AA0;margin-bottom:8px" data-en="Side-Lying Position:" data-ar="الوضعية الجانبية:">Side-Lying:</h4>
+                        <ol>
+                            <li data-en="Lie on side with pillows" data-ar="استلقي على جانبك مع وسائد">Lie on side</li>
+                            <li data-en="Baby facing you" data-ar="الطفل يواجهك">Baby facing you</li>
+                            <li data-en="Great for night feeds" data-ar="رائعة للرضاعة الليلية">Night feeds</li>
+                            <li data-en="Rest while feeding" data-ar="استريحي أثناء الرضاعة">Rest while feeding</li>
+                        </ol>
+                        <div class="info-box warn" style="margin-top:10px"><div class="info-icon">⚠️</div><div data-en="Return baby to safe sleep space after" data-ar="أعيدي الطفل لمكان نومه الآمن">Return to safe sleep space</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SOLID FOODS ========== -->
+        <section id="solids" class="section">
+            <div class="sec-header">
+                <h2 data-en="🥕 Solid Foods Guide" data-ar="🥕 دليل الأطعمة الصلبة">🥕 Solid Foods Guide</h2>
+                <p data-en="Start around 6 months when ready" data-ar="ابدئي حوالي ٦ أشهر عند الاستعداد">Start around 6 months</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-head solid"><div class="card-icon">✅</div><h3 class="card-title" data-en="Readiness Signs" data-ar="علامات الاستعداد">Readiness Signs</h3></div>
+                    <div class="card-body"><ul>
+                        <li data-en="Sits with support" data-ar="يجلس بدعم">Sits with support</li>
+                        <li data-en="Good head control" data-ar="تحكم بالرأس">Good head control</li>
+                        <li data-en="Interest in food" data-ar="اهتمام بالطعام">Interest in food</li>
+                        <li data-en="Opens mouth for spoon" data-ar="يفتح فمه للملعقة">Opens mouth for spoon</li>
+                    </ul></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-head solid"><div class="card-icon">🍴</div><h3 class="card-title" data-en="Texture Progression" data-ar="تطور القوام">Texture Progression</h3></div>
+                    <div class="card-body"><ul>
+                        <li data-en="6mo: Smooth puree (yogurt consistency)" data-ar="٦ش: مهروس ناعم">6mo: Smooth puree</li>
+                        <li data-en="7mo: Thicker puree with tiny lumps" data-ar="٧ش: مهروس أكثف مع قطع صغيرة">7mo: Thicker with lumps</li>
+                        <li data-en="8mo: Mashed (fork-mashed banana)" data-ar="٨ش: مهروس بالشوكة">8mo: Mashed</li>
+                        <li data-en="9mo: Soft chunks (cooked pasta size)" data-ar="٩ش: قطع طرية">9mo: Soft chunks</li>
+                        <li data-en="12mo: Family food (cut small)" data-ar="١٢ش: طعام العائلة">12mo: Family food</li>
+                    </ul></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head solid"><div class="card-icon">📏</div><h3 class="card-title" data-en="Portion Sizes" data-ar="أحجام الحصص">Portion Sizes</h3></div>
+                    <div class="card-body"><ul>
+                        <li data-en="6-8mo: 1-2 tablespoons per meal, 1-2x/day" data-ar="٦-٨ش: ١-٢ ملعقة طعام/وجبة">6-8mo: 1-2 tbsp/meal</li>
+                        <li data-en="8-10mo: 2-4 tablespoons, 2-3x/day" data-ar="٨-١٠ش: ٢-٤ ملاعق">8-10mo: 2-4 tbsp</li>
+                        <li data-en="10-12mo: 4-6 tablespoons, 3x/day + snacks" data-ar="١٠-١٢ش: ٤-٦ ملاعق + وجبات خفيفة">10-12mo: 4-6 tbsp + snacks</li>
+                        <li data-en="Let baby decide how much (follow hunger cues)" data-ar="دعي الطفل يقرر الكمية">Follow hunger cues</li>
+                    </ul></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-head iron"><div class="card-icon">🩸</div><h3 class="card-title" data-en="Iron-Rich First!" data-ar="غني بالحديد أولاً!">Iron-Rich First!</h3></div>
+                    <div class="card-body"><ul>
+                        <li data-en="Iron stores deplete at 6 mo" data-ar="مخزون الحديد ينضب عند ٦ شهور">Iron depletes at 6mo</li>
+                        <li data-en="Start with iron-rich foods" data-ar="ابدئي بأطعمة غنية بالحديد"><strong>Iron-rich first!</strong></li>
+                        <li data-en="Meat, lentils, fortified cereal" data-ar="لحم، عدس، حبوب مدعمة">Meat, lentils, cereal</li>
+                        <li data-en="Add Vitamin C for absorption" data-ar="أضيفي فيتامين ج">+ Vitamin C</li>
+                    </ul></div>
+                </div>
+            </div>
+
+            <h3 style="text-align:center;margin:22px 0 12px;font-size:1.2rem" data-en="🍽️ Food Ideas by Age" data-ar="🍽️ أفكار طعام حسب العمر">🍽️ Food Ideas by Age</h3>
+
+            <!-- 6 MONTHS -->
+            <div class="food-sec">
+                <span class="food-age">6 mo | ٦ أشهر</span>
+                <p style="color:#666;margin-bottom:10px;font-size:.9rem" data-en="Single ingredients, smooth purees" data-ar="مكون واحد، مهروس ناعم">Single ingredients, smooth purees</p>
+                <div class="food-grid">
+                    <div class="food-item"><div class="food-emoji">🥣</div><div class="food-name" data-en="Iron Cereal" data-ar="حبوب حديد">Iron Cereal</div></div>
+                    <div class="food-item"><div class="food-emoji">🍠</div><div class="food-name" data-en="Sweet Potato" data-ar="بطاطا حلوة">Sweet Potato</div></div>
+                    <div class="food-item"><div class="food-emoji">🥕</div><div class="food-name" data-en="Carrot" data-ar="جزر">Carrot</div></div>
+                    <div class="food-item"><div class="food-emoji">🥑</div><div class="food-name" data-en="Avocado" data-ar="أفوكادو">Avocado</div></div>
+                    <div class="food-item"><div class="food-emoji">🍌</div><div class="food-name" data-en="Banana" data-ar="موز">Banana</div></div>
+                    <div class="food-item"><div class="food-emoji">🍗</div><div class="food-name" data-en="Meat Puree" data-ar="لحم مهروس">Meat Puree</div></div>
+                    <div class="food-item"><div class="food-emoji">🫘</div><div class="food-name" data-en="Lentils" data-ar="عدس">Lentils</div></div>
+                    <div class="food-item"><div class="food-emoji">🍐</div><div class="food-name" data-en="Pear" data-ar="كمثرى">Pear</div></div>
+                </div>
+                <div class="info-box" style="margin-top:10px"><div class="info-icon">🥜</div><div data-en="Introduce allergens now! Peanut butter (thinned), egg, dairy" data-ar="أدخلي مسببات الحساسية الآن! زبدة فول سوداني، بيض، ألبان"><strong>Allergens:</strong> Introduce now!</div></div>
+            </div>
+
+            <!-- 7-8 MONTHS -->
+            <div class="food-sec">
+                <span class="food-age">7-8 mo | ٧-٨ أشهر</span>
+                <p style="color:#666;margin-bottom:10px;font-size:.9rem" data-en="More textures, combinations" data-ar="ملمس أكثر، مزج">More textures, combinations</p>
+                <div class="food-grid">
+                    <div class="food-item"><div class="food-emoji">🥚</div><div class="food-name" data-en="Egg" data-ar="بيض">Egg</div></div>
+                    <div class="food-item"><div class="food-emoji">🧀</div><div class="food-name" data-en="Cheese" data-ar="جبن">Cheese</div></div>
+                    <div class="food-item"><div class="food-emoji">🥦</div><div class="food-name" data-en="Broccoli" data-ar="بروكلي">Broccoli</div></div>
+                    <div class="food-item"><div class="food-emoji">🐟</div><div class="food-name" data-en="Fish" data-ar="سمك">Fish</div></div>
+                    <div class="food-item"><div class="food-emoji">🫐</div><div class="food-name" data-en="Berries" data-ar="توت">Berries</div></div>
+                    <div class="food-item"><div class="food-emoji">🥬</div><div class="food-name" data-en="Spinach" data-ar="سبانخ">Spinach</div></div>
+                    <div class="food-item"><div class="food-emoji">🍎</div><div class="food-name" data-en="Apple" data-ar="تفاح">Apple</div></div>
+                    <div class="food-item"><div class="food-emoji">🥜</div><div class="food-name" data-en="Nut Butter" data-ar="زبدة مكسرات">Nut Butter</div></div>
+                </div>
+            </div>
+
+            <!-- 9-11 MONTHS -->
+            <div class="food-sec">
+                <span class="food-age">9-11 mo | ٩-١١ شهر</span>
+                <p style="color:#666;margin-bottom:10px;font-size:.9rem" data-en="Finger foods, self-feeding" data-ar="أطعمة إصبعية، أكل ذاتي">Finger foods, self-feeding</p>
+                <div class="food-grid">
+                    <div class="food-item"><div class="food-emoji">🍝</div><div class="food-name" data-en="Pasta" data-ar="معكرونة">Pasta</div></div>
+                    <div class="food-item"><div class="food-emoji">🍞</div><div class="food-name" data-en="Toast" data-ar="توست">Toast</div></div>
+                    <div class="food-item"><div class="food-emoji">🧆</div><div class="food-name" data-en="Meatballs" data-ar="كفتة">Meatballs</div></div>
+                    <div class="food-item"><div class="food-emoji">🥒</div><div class="food-name" data-en="Cucumber" data-ar="خيار">Cucumber</div></div>
+                    <div class="food-item"><div class="food-emoji">🥞</div><div class="food-name" data-en="Pancakes" data-ar="بان كيك">Pancakes</div></div>
+                    <div class="food-item"><div class="food-emoji">🍚</div><div class="food-name" data-en="Rice" data-ar="أرز">Rice</div></div>
+                    <div class="food-item"><div class="food-emoji">🫛</div><div class="food-name" data-en="Peas" data-ar="بازلاء">Peas</div></div>
+                    <div class="food-item"><div class="food-emoji">🍉</div><div class="food-name" data-en="Melon" data-ar="شمام">Melon</div></div>
+                </div>
+            </div>
+
+            <!-- 12+ MONTHS -->
+            <div class="food-sec">
+                <span class="food-age">12+ mo | ١٢+ شهر</span>
+                <p style="color:#666;margin-bottom:10px;font-size:.9rem" data-en="Family foods (modified)" data-ar="طعام العائلة (معدل)">Family foods (modified)</p>
+                <div class="food-grid">
+                    <div class="food-item"><div class="food-emoji">🥛</div><div class="food-name" data-en="Cow's Milk" data-ar="حليب بقر">Cow's Milk</div></div>
+                    <div class="food-item"><div class="food-emoji">🍯</div><div class="food-name" data-en="Honey OK!" data-ar="عسل مسموح!">Honey OK!</div></div>
+                    <div class="food-item"><div class="food-emoji">🥗</div><div class="food-name" data-en="Salads" data-ar="سلطات">Salads</div></div>
+                    <div class="food-item"><div class="food-emoji">🥪</div><div class="food-name" data-en="Sandwiches" data-ar="ساندويتش">Sandwiches</div></div>
+                    <div class="food-item"><div class="food-emoji">🍲</div><div class="food-name" data-en="Family Meals" data-ar="وجبات العائلة">Family Meals</div></div>
+                    <div class="food-item"><div class="food-emoji">🥩</div><div class="food-name" data-en="Soft Meat" data-ar="لحم طري">Soft Meat</div></div>
+                </div>
+            </div>
+
+            <div class="alert-box critical">
+                <div class="alert-icon">⚠️</div>
+                <div>
+                    <h3 data-en="CHOKING HAZARDS - NEVER GIVE:" data-ar="خطر الاختناق - لا تعطي أبداً:">CHOKING HAZARDS - NEVER GIVE:</h3>
+                    <div style="margin-top:8px">
+                        <p><strong data-en="HIGH RISK FOODS:" data-ar="أطعمة عالية الخطورة:">HIGH RISK FOODS:</strong></p>
+                        <ul style="margin:8px 0 8px 20px;line-height:1.8">
+                            <li data-en="Whole grapes, cherry tomatoes (quarter them)" data-ar="عنب كامل، طماطم كرزية (قطعيها لأرباع)">Whole grapes, cherry tomatoes (quarter them)</li>
+                            <li data-en="Whole nuts, seeds (nut butter OK if thinned)" data-ar="مكسرات كاملة، بذور (زبدة المكسرات مسموح إذا خففت)">Whole nuts, seeds (nut butter OK if thinned)</li>
+                            <li data-en="Popcorn, chips, pretzels" data-ar="فشار، رقائق، بريتزل">Popcorn, chips, pretzels</li>
+                            <li data-en="Hard candy, gummy candy, marshmallows" data-ar="حلوى صلبة، حلوى مطاطية، مارشميلو">Hard candy, gummy candy, marshmallows</li>
+                            <li data-en="Hot dogs (must cut lengthwise THEN chop)" data-ar="هوت دوج (قطعي طولياً ثم قطعي صغيراً)">Hot dogs (cut lengthwise THEN chop)</li>
+                            <li data-en="Raw carrots, apples (cook or grate)" data-ar="جزر نيء، تفاح (اطبخي أو ابشري)">Raw carrots, apples (cook or grate)</li>
+                            <li data-en="Chunks of meat or cheese (shred or cut tiny)" data-ar="قطع لحم أو جبن كبيرة (فرمي أو قطعي صغيراً)">Chunks of meat or cheese (shred or cut tiny)</li>
+                            <li data-en="Peanut butter spoons (spread thin only)" data-ar="ملاعق زبدة الفول السوداني (طبقة رقيقة فقط)">Peanut butter spoons (spread thin only)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head solid">
+                    <div class="card-icon">✂️</div>
+                    <div class="card-title" data-en="Safe Serving Sizes" data-ar="أحجام تقديم آمنة">Safe Serving Sizes</div>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li data-en="Round foods: quarter (grapes, tomatoes, olives)" data-ar="أطعمة دائرية: قطعيها لأرباع">Round foods: quarter (grapes, tomatoes)</li>
+                        <li data-en="Finger foods: size of adult pinky finger" data-ar="أطعمة إصبعية: بحجم إصبع الخنصر">Finger foods: pinky finger size</li>
+                        <li data-en="Meat: shred or ground, moist not dry" data-ar="لحم: مفروم أو مبشور، رطب">Meat: shredded, moist</li>
+                        <li data-en="Always supervise eating" data-ar="راقبي دائماً أثناء الأكل">ALWAYS supervise</li>
+                        <li data-en="Baby sitting upright, never lying down" data-ar="الطفل جالس بشكل مستقيم، ليس مستلقياً">Sitting upright, never lying down</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box warn"><div class="info-icon">🚫</div><div data-en="AVOID before 1 year: Honey (botulism risk), whole cow's milk to drink, added salt/sugar" data-ar="تجنبي قبل سنة: العسل (خطر التسمم)، حليب البقر الكامل للشرب، ملح/سكر مضاف"><strong>AVOID before 1yr:</strong> Honey (botulism risk), whole cow's milk to drink, added salt/sugar</div></div>
+        </section>
+
+        <!-- ========== VACCINES ========== -->
+        <section id="vaccines" class="section">
+            <div class="sec-header">
+                <h2 data-en="💉 Vaccination Checklist" data-ar="💉 قائمة التطعيمات">💉 Vaccination Checklist</h2>
+            </div>
+
+            <div class="country-tabs">
+                <button class="country-btn egypt active" onclick="showCountry('egypt')">🇪🇬 <span data-en="Egypt" data-ar="مصر">Egypt</span></button>
+                <button class="country-btn saudi" onclick="showCountry('saudi')">🇸🇦 <span data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</span></button>
+            </div>
+
+            <div class="export-btns">
+                <button class="export-btn pdf" onclick="exportVaxPDF()">📄 <span data-en="Export as PDF" data-ar="تصدير PDF">Export as PDF</span></button>
+            </div>
+
+            <!-- EGYPT -->
+            <div id="egypt-vax" class="vax-content active">
+                <div class="progress-box">
+                    <div class="progress-header"><span>🇪🇬 Egypt</span><span id="egypt-pct">0%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" id="egypt-bar" style="width:0"></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge egypt">At Birth | عند الولادة</span>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">BCG</div><div class="vax-name-ar">لقاح الدرن</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">Hepatitis B</div><div class="vax-name-ar">الالتهاب الكبدي ب</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">OPV Zero</div><div class="vax-name-ar">شلل الأطفال صفر</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge egypt">2 Months | شهران</span>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">Pentavalent (1st)</div><div class="vax-name-ar">الخماسي ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">OPV 1</div><div class="vax-name-ar">شلل الأطفال ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge egypt">4 Months | ٤ أشهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">Pentavalent (2nd)</div><div class="vax-name-ar">الخماسي ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">OPV 2</div><div class="vax-name-ar">شلل الأطفال ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge egypt">6 Months | ٦ أشهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">Pentavalent (3rd)</div><div class="vax-name-ar">الخماسي ٣</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">OPV 3</div><div class="vax-name-ar">شلل الأطفال ٣</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge egypt">9 Months | ٩ أشهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">MMR (1st)</div><div class="vax-name-ar">الثلاثي الفيروسي ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge egypt">12 Months | ١٢ شهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">OPV Booster</div><div class="vax-name-ar">شلل الأطفال منشطة</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge egypt">18 Months | ١٨ شهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">DTP Booster</div><div class="vax-name-ar">الثلاثي البكتيري</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">OPV Booster</div><div class="vax-name-ar">شلل الأطفال</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'egypt')"><div class="vax-check"></div><div><div class="vax-name">MMR (2nd)</div><div class="vax-name-ar">الثلاثي الفيروسي ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="info-box"><div class="info-icon">📍</div><div>🇪🇬 FREE at Primary Healthcare Units. Call 123</div></div>
+            </div>
+
+            <!-- SAUDI -->
+            <div id="saudi-vax" class="vax-content">
+                <div class="progress-box">
+                    <div class="progress-header"><span>🇸🇦 Saudi</span><span id="saudi-pct">0%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" id="saudi-bar" style="width:0"></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge saudi">At Birth | عند الولادة</span>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">BCG</div><div class="vax-name-ar">لقاح الدرن</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Hepatitis B</div><div class="vax-name-ar">الالتهاب الكبدي ب</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge saudi">2 Months | شهران</span>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Hexavalent (1st)</div><div class="vax-name-ar">السداسي ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">PCV (1st)</div><div class="vax-name-ar">المكورات الرئوية ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Rotavirus (1st)</div><div class="vax-name-ar">الروتا ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge saudi">4 Months | ٤ أشهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Hexavalent (2nd)</div><div class="vax-name-ar">السداسي ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">PCV (2nd)</div><div class="vax-name-ar">المكورات الرئوية ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Rotavirus (2nd)</div><div class="vax-name-ar">الروتا ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge saudi">6 Months | ٦ أشهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Hexavalent (3rd)</div><div class="vax-name-ar">السداسي ٣</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">PCV (3rd)</div><div class="vax-name-ar">المكورات الرئوية ٣</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge saudi">9 Months | ٩ أشهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Measles</div><div class="vax-name-ar">الحصبة</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge saudi">12 Months | ١٢ شهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">MMR (1st)</div><div class="vax-name-ar">الثلاثي الفيروسي ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Varicella (1st)</div><div class="vax-name-ar">الجدري المائي ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">PCV Booster</div><div class="vax-name-ar">المكورات الرئوية منشطة</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Hepatitis A (1st)</div><div class="vax-name-ar">الالتهاب الكبدي أ ١</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge saudi">18 Months | ١٨ شهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">DTaP-IPV-Hib Booster</div><div class="vax-name-ar">الخماسي منشطة</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">MMR (2nd)</div><div class="vax-name-ar">الثلاثي الفيروسي ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Hepatitis A (2nd)</div><div class="vax-name-ar">الالتهاب الكبدي أ ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="check-card"><span class="age-badge saudi">24 Months | ٢٤ شهر</span>
+                    <div class="vax-item" onclick="toggleVax(this,'saudi')"><div class="vax-check"></div><div><div class="vax-name">Varicella (2nd)</div><div class="vax-name-ar">الجدري المائي ٢</div><div class="vax-date"><input type="date" onclick="event.stopPropagation()"></div></div></div>
+                </div>
+
+                <div class="info-box"><div class="info-icon">📱</div><div>🇸🇦 Use Sehatty (صحتي) app. FREE at healthcare centers</div></div>
+            </div>
+
+            <div class="info-box warn"><div class="info-icon">⚠️</div><div data-en="Normal after vaccines: mild fever, fussiness. See doctor if severe" data-ar="طبيعي بعد التطعيم: حرارة خفيفة. راجعي الطبيب إذا شديد">Normal: mild fever, fussiness. See doctor if severe</div></div>
+        </section>
+
+        <!-- ========== SLEEP SAFETY ========== -->
+        <section id="sleep" class="section">
+            <div class="sec-header">
+                <h2 data-en="😴 Sleep Safety & Schedules" data-ar="😴 سلامة النوم والجداول">😴 Sleep Safety & Schedules</h2>
+            </div>
+
+            <div class="alert-box critical">
+                <div class="alert-icon">🛏️</div>
+                <div>
+                    <h3 data-en="ABC's of Safe Sleep - CRITICAL!" data-ar="أساسيات النوم الآمن - مهم جداً!">ABC's of Safe Sleep - CRITICAL!</h3>
+                    <p><strong data-en="A = ALONE | B = ON BACK | C = IN CRIB" data-ar="وحيداً | على الظهر | في السرير">A = ALONE | B = ON BACK | C = IN CRIB</strong></p>
+                </div>
+            </div>
+
+            <div class="sleep-demo">
+                <div class="sleep-option safe">
+                    <div class="sleep-visual">👶</div>
+                    <div class="sleep-label" data-en="On Back" data-ar="على الظهر">On Back</div>
+                    <p data-en="ALWAYS place baby on back to sleep" data-ar="ضعي الطفل دائماً على ظهره للنوم">ALWAYS place baby on back to sleep</p>
+                    <span class="sleep-status safe" data-en="SAFE ✓" data-ar="آمن ✓">SAFE ✓</span>
+                </div>
+
+                <div class="sleep-option unsafe">
+                    <div class="sleep-visual">🛌</div>
+                    <div class="sleep-label" data-en="On Stomach" data-ar="على البطن">On Stomach</div>
+                    <p data-en="INCREASES SIDS risk significantly" data-ar="يزيد خطر موت المهد بشكل كبير">INCREASES SIDS risk significantly</p>
+                    <span class="sleep-status unsafe" data-en="UNSAFE ✗" data-ar="غير آمن ✗">UNSAFE ✗</span>
+                </div>
+
+                <div class="sleep-option unsafe">
+                    <div class="sleep-visual">↔️</div>
+                    <div class="sleep-label" data-en="On Side" data-ar="على الجانب">On Side</div>
+                    <p data-en="Baby can roll to stomach - NOT safe" data-ar="يمكن أن يتدحرج على البطن - غير آمن">Baby can roll to stomach - NOT safe</p>
+                    <span class="sleep-status unsafe" data-en="UNSAFE ✗" data-ar="غير آمن ✗">UNSAFE ✗</span>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-head sleep">
+                        <div class="card-icon">✅</div>
+                        <div class="card-title" data-en="Safe Sleep Checklist" data-ar="قائمة النوم الآمن">Safe Sleep Checklist</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Firm, flat mattress (no soft surfaces)" data-ar="مرتبة صلبة ومسطحة">Firm, flat mattress (no soft surfaces)</li>
+                            <li data-en="Fitted sheet only (no loose bedding)" data-ar="ملاءة مجهزة فقط">Fitted sheet only (no loose bedding)</li>
+                            <li data-en="No pillows, blankets, bumpers, toys" data-ar="لا وسائد أو بطانيات أو ألعاب">No pillows, blankets, bumpers, toys</li>
+                            <li data-en="Room sharing (NOT bed sharing)" data-ar="مشاركة الغرفة (ليس السرير)">Room sharing (NOT bed sharing)</li>
+                            <li data-en="Room temperature 18-20°C (cool)" data-ar="درجة حرارة الغرفة ١٨-٢٠°م">Room temperature 18-20°C (cool)</li>
+                            <li data-en="Pacifier at naptime/bedtime" data-ar="اللهاية عند النوم">Pacifier at naptime/bedtime</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head sleep">
+                        <div class="card-icon">🚫</div>
+                        <div class="card-title" data-en="NEVER Sleep With:" data-ar="لا تضعي أبداً:">NEVER Sleep With:</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Loose blankets (use sleep sack instead)" data-ar="بطانيات فضفاضة (استخدمي كيس النوم)">Loose blankets (use sleep sack instead)</li>
+                            <li data-en="Crib bumpers or padding" data-ar="واقيات السرير">Crib bumpers or padding</li>
+                            <li data-en="Stuffed animals or toys" data-ar="ألعاب محشوة">Stuffed animals or toys</li>
+                            <li data-en="Positioning devices" data-ar="أجهزة تحديد الوضع">Positioning devices</li>
+                            <li data-en="In adult bed (suffocation risk)" data-ar="في سرير الكبار">In adult bed (suffocation risk)</li>
+                            <li data-en="On couch or armchair" data-ar="على الأريكة">On couch or armchair</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head sleep">
+                    <div class="card-icon">⏰</div>
+                    <div class="card-title" data-en="Sleep Patterns by Age" data-ar="أنماط النوم حسب العمر">Sleep Patterns by Age</div>
+                </div>
+                <div class="card-body">
+                    <div style="padding:10px;background:#f9f9f9;border-radius:8px;margin-bottom:8px">
+                        <strong data-en="Newborn (0-3mo):" data-ar="حديث الولادة (٠-٣ش):">Newborn (0-3mo):</strong>
+                        <span data-en="14-17 hrs total • Sleeps 2-4 hrs at a time • No schedule yet (totally normal!)" data-ar="١٤-١٧ ساعة • ينام ٢-٤ ساعات متواصلة • لا جدول بعد">14-17 hrs total • Sleeps 2-4 hrs at a time • No schedule yet (totally normal!)</span>
+                    </div>
+                    <div style="padding:10px;background:#f9f9f9;border-radius:8px;margin-bottom:8px">
+                        <strong data-en="4-6 months:" data-ar="٤-٦ أشهر:">4-6 months:</strong>
+                        <span data-en="12-15 hrs total • 3-4 naps • May sleep 6-8 hrs at night" data-ar="١٢-١٥ ساعة • ٣-٤ قيلولات • قد ينام ٦-٨ ساعات ليلاً">12-15 hrs total • 3-4 naps • May sleep 6-8 hrs at night</span>
+                    </div>
+                    <div style="padding:10px;background:#f9f9f9;border-radius:8px;margin-bottom:8px">
+                        <strong data-en="6-12 months:" data-ar="٦-١٢ شهر:">6-12 months:</strong>
+                        <span data-en="12-14 hrs total • 2-3 naps • Often sleeps through night" data-ar="١٢-١٤ ساعة • ٢-٣ قيلولات • غالباً ينام طوال الليل">12-14 hrs total • 2-3 naps • Often sleeps through night</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box warn">
+                <div class="info-icon">🚨</div>
+                <div>
+                    <strong data-en="WHEN TO WORRY:" data-ar="متى تقلقين:">WHEN TO WORRY:</strong>
+                    <span data-en="Baby stops breathing for >10 seconds • Turns blue/pale • Extremely difficult to wake • Sleeping significantly MORE than usual" data-ar="الطفل يتوقف عن التنفس >١٠ ثوانٍ • يتحول للأزرق • صعب إيقاظه جداً • ينام أكثر من المعتاد بكثير">Baby stops breathing for >10 seconds • Turns blue/pale • Extremely difficult to wake • Sleeping significantly MORE than usual</span>
+                </div>
+            </div>
+
+            <div class="info-box tip">
+                <div class="info-icon">💡</div>
+                <div data-en="Tummy time when AWAKE & supervised helps prevent flat head and builds neck strength. Start from day 1!" data-ar="وقت البطن عندما يكون مستيقظاً ومراقباً يمنع الرأس المسطح ويبني قوة الرقبة">Tummy time when AWAKE & supervised helps prevent flat head and builds neck strength. Start from day 1!</div>
+            </div>
+        </section>
+
+        <!-- ========== DIAPERING & DAILY CARE ========== -->
+        <section id="diapering" class="section">
+            <div class="sec-header">
+                <h2 data-en="🧷 Diapering & Daily Care" data-ar="🧷 تغيير الحفاضات والعناية اليومية">🧷 Diapering & Daily Care</h2>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-head diaper">
+                        <div class="card-icon">🧷</div>
+                        <div class="card-title" data-en="Diaper Basics" data-ar="أساسيات الحفاضات">Diaper Basics</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Change every 2-3 hours when awake" data-ar="غيري كل ٢-٣ ساعات عند اليقظة">Change every 2-3 hours when awake</li>
+                            <li data-en="ALWAYS change after poop" data-ar="غيري دائماً بعد البراز">ALWAYS change after poop</li>
+                            <li data-en="Wipe front to back (especially girls)" data-ar="امسحي من الأمام للخلف (خاصة البنات)">Wipe front to back (especially girls)</li>
+                            <li data-en="Let air dry before new diaper" data-ar="اتركي الجلد يجف قبل الحفاضة الجديدة">Let air dry before new diaper</li>
+                            <li data-en="Newborns: 8-12 diapers/day" data-ar="حديثو الولادة: ٨-١٢ حفاضة/يوم">Newborns: 8-12 diapers/day</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head diaper">
+                        <div class="card-icon">🩹</div>
+                        <div class="card-title" data-en="Diaper Rash Treatment" data-ar="علاج طفح الحفاضات">Diaper Rash Treatment</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Change diapers frequently" data-ar="غيري الحفاضات بشكل متكرر">Change diapers frequently</li>
+                            <li data-en="Clean gently with water (avoid wipes)" data-ar="نظفي بلطف بالماء (تجنبي المناديل)">Clean gently with water (avoid wipes)</li>
+                            <li data-en="Air time: 10-15 min without diaper" data-ar="وقت تهوية: ١٠-١٥ دقيقة بدون حفاضة">Air time: 10-15 min without diaper</li>
+                            <li data-en="Barrier cream (zinc oxide)" data-ar="كريم واقي (أكسيد الزنك)">Barrier cream (zinc oxide)</li>
+                            <li data-en="See doctor if: bleeding, blisters, fever" data-ar="راجعي الطبيب: نزيف، فقاعات، حمى">See doctor if: bleeding, blisters, fever</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head diaper">
+                        <div class="card-icon">🔌</div>
+                        <div class="card-title" data-en="Umbilical Cord Care" data-ar="العناية بالحبل السري">Umbilical Cord Care</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Keep clean and DRY" data-ar="حافظي على نظافته وجفافه">Keep clean and DRY</li>
+                            <li data-en="Fold diaper below cord" data-ar="اطوِ الحفاضة تحت الحبل">Fold diaper below cord</li>
+                            <li data-en="No need to clean unless dirty" data-ar="لا حاجة للتنظيف إلا إذا اتسخ">No need to clean unless dirty</li>
+                            <li data-en="Falls off in 1-3 weeks (normal!)" data-ar="يسقط في ١-٣ أسابيع (طبيعي!)">Falls off in 1-3 weeks (normal!)</li>
+                            <li data-en="Call doctor if: red skin, pus, bleeding, bad smell" data-ar="اتصلي بالطبيب: احمرار، صديد، نزيف، رائحة">Call doctor if: red skin, pus, bleeding, bad smell</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head diaper">
+                        <div class="card-icon">🛁</div>
+                        <div class="card-title" data-en="Bathing Safety" data-ar="سلامة الاستحمام">Bathing Safety</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Sponge baths until cord falls off" data-ar="حمامات الإسفنج حتى يسقط الحبل">Sponge baths until cord falls off</li>
+                            <li data-en="2-3 times/week is enough" data-ar="٢-٣ مرات/أسبوع كافية">2-3 times/week is enough</li>
+                            <li data-en="Water temp: 37-38°C (warm, not hot)" data-ar="حرارة الماء: ٣٧-٣٨°م (دافئة)">Water temp: 37-38°C (warm, not hot)</li>
+                            <li data-en="NEVER leave baby alone in water" data-ar="لا تتركي الطفل وحيداً في الماء أبداً">NEVER leave baby alone in water</li>
+                            <li data-en="Water depth: 5-8cm max" data-ar="عمق الماء: ٥-٨سم كحد أقصى">Water depth: 5-8cm max</li>
+                            <li data-en="Support head at all times" data-ar="ادعمي الرأس دائماً">Support head at all times</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head diaper">
+                        <div class="card-icon">✂️</div>
+                        <div class="card-title" data-en="Nail Trimming" data-ar="قص الأظافر">Nail Trimming</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Use baby nail clippers/file" data-ar="استخدمي مقص أظافر الأطفال">Use baby nail clippers/file</li>
+                            <li data-en="Best time: when baby sleeps" data-ar="أفضل وقت: عندما ينام الطفل">Best time: when baby sleeps</li>
+                            <li data-en="Press finger pad away from nail" data-ar="اضغطي على الإصبع بعيداً عن الظفر">Press finger pad away from nail</li>
+                            <li data-en="Fingers: round edges" data-ar="الأصابع: حواف مستديرة">Fingers: round edges</li>
+                            <li data-en="Toes: cut straight across" data-ar="أصابع القدم: قصي مستقيماً">Toes: cut straight across</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head diaper">
+                        <div class="card-icon">👃</div>
+                        <div class="card-title" data-en="Nose & Ear Care" data-ar="العناية بالأنف والأذن">Nose & Ear Care</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Saline drops for stuffy nose" data-ar="قطرات ملحية للأنف المحتقن">Saline drops for stuffy nose</li>
+                            <li data-en="Bulb syringe to suction gently" data-ar="شفاطة لطيفة للمخاط">Bulb syringe to suction gently</li>
+                            <li data-en="Clean outer ear only with cloth" data-ar="نظفي الأذن الخارجية فقط بقماش">Clean outer ear only with cloth</li>
+                            <li data-en="NEVER use Q-tips inside ears" data-ar="لا تستخدمي أعواد القطن داخل الأذن">NEVER use Q-tips inside ears</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box warn">
+                <div class="info-icon">💩</div>
+                <div>
+                    <strong data-en="Normal Newborn Poop Colors:" data-ar="ألوان البراز الطبيعية:">Normal Newborn Poop Colors:</strong>
+                    <span data-en="Black/tarry (first days) • Yellow/mustard (breastfed) • Tan/brown (formula) | CALL DOCTOR for: Red blood • White/pale • Black after day 3" data-ar="أسود (الأيام الأولى) • أصفر (رضاعة طبيعية) • بني (حليب صناعي) | اتصلي: دم أحمر • أبيض • أسود بعد اليوم ٣">Black/tarry (first days) • Yellow/mustard (breastfed) • Tan/brown (formula) | CALL DOCTOR for: Red blood • White/pale • Black after day 3</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EMERGENCY ========== -->
+        <section id="emergency" class="section">
+            <div class="sec-header">
+                <h2 data-en="⚠️ Emergency Guide" data-ar="⚠️ دليل الطوارئ">⚠️ Emergency Guide</h2>
+            </div>
+
+            <!-- FEVER GUIDE -->
+            <div class="emerg-card">
+                <div class="emerg-header">
+                    <div class="emerg-icon">🌡️</div>
+                    <h3 class="emerg-title" data-en="Fever Management by Age" data-ar="إدارة الحمى حسب العمر">Fever Management by Age</h3>
+                </div>
+
+                <div class="temp-scale">
+                    <div class="temp-range high">
+                        <div class="temp-icon">🚨</div>
+                        <div class="temp-info">
+                            <div class="temp-value" data-en="Under 3 months: ANY fever ≥38°C (100.4°F)" data-ar="أقل من ٣ أشهر: أي حمى ≥٣٨°م">Under 3 months: ANY fever ≥38°C (100.4°F)</div>
+                            <div class="temp-action" data-en="GO TO EMERGENCY IMMEDIATELY - Very serious in young babies" data-ar="اذهبي للطوارئ فوراً - خطير جداً للرضع">GO TO EMERGENCY IMMEDIATELY - Very serious in young babies</div>
+                        </div>
+                    </div>
+
+                    <div class="temp-range moderate">
+                        <div class="temp-icon">🌡️</div>
+                        <div class="temp-info">
+                            <div class="temp-value" data-en="3-6 months: Fever ≥38.5°C (101.3°F)" data-ar="٣-٦ أشهر: حمى ≥٣٨.٥°م">3-6 months: Fever ≥38.5°C (101.3°F)</div>
+                            <div class="temp-action" data-en="CALL DOCTOR SAME DAY. Give paracetamol if advised." data-ar="اتصلي بالطبيب في نفس اليوم">CALL DOCTOR SAME DAY. Give paracetamol if advised.</div>
+                        </div>
+                    </div>
+
+                    <div class="temp-range low">
+                        <div class="temp-icon">📞</div>
+                        <div class="temp-info">
+                            <div class="temp-value" data-en="6-12 months: Fever ≥39°C (102.2°F) or lasting >3 days" data-ar="٦-١٢ شهر: حمى ≥٣٩°م أو تدوم >٣ أيام">6-12 months: Fever ≥39°C (102.2°F) or lasting >3 days</div>
+                            <div class="temp-action" data-en="Call doctor. Can give paracetamol (ask dose). Monitor closely." data-ar="اتصلي بالطبيب. يمكن إعطاء باراسيتامول">Call doctor. Can give paracetamol (ask dose). Monitor closely.</div>
+                        </div>
+                    </div>
+
+                    <div class="temp-range normal">
+                        <div class="temp-icon">✅</div>
+                        <div class="temp-info">
+                            <div class="temp-value" data-en="Low fever (37.5-38°C / 99.5-100.4°F) with good behavior" data-ar="حمى خفيفة (٣٧.٥-٣٨°م) مع سلوك جيد">Low fever (37.5-38°C / 99.5-100.4°F) with good behavior</div>
+                            <div class="temp-action" data-en="Monitor. Keep hydrated. Light clothing. Call if worsens." data-ar="راقبي. حافظي على الترطيب. ملابس خفيفة">Monitor. Keep hydrated. Light clothing. Call if worsens.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box critical">
+                    <div class="info-icon">🚨</div>
+                    <div>
+                        <strong data-en="EMERGENCY SIGNS WITH FEVER:" data-ar="علامات الطوارئ مع الحمى:">EMERGENCY SIGNS WITH FEVER:</strong>
+                        <span data-en="Seizure • Rash with fever • Won't drink • Dry diapers >8hrs • Extremely fussy or lethargic • Stiff neck • Difficulty breathing" data-ar="نوبة • طفح مع حمى • لا يشرب • حفاضات جافة >٨ساعات • صعوبة في التنفس">Seizure • Rash with fever • Won't drink • Dry diapers >8hrs • Extremely fussy or lethargic • Stiff neck • Difficulty breathing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEHYDRATION -->
+            <div class="emerg-card">
+                <div class="emerg-header">
+                    <div class="emerg-icon">💧</div>
+                    <h3 class="emerg-title" data-en="Dehydration Warning Signs" data-ar="علامات الجفاف">Dehydration Warning Signs</h3>
+                </div>
+                <div class="symptom-grid">
+                    <div class="symptom-card"><span style="font-size:22px">😢</span><div><strong data-en="No tears" data-ar="لا دموع">No tears</strong><br><span data-en="When crying" data-ar="عند البكاء">When crying</span></div></div>
+                    <div class="symptom-card"><span style="font-size:22px">🧷</span><div><strong data-en="Dry diapers" data-ar="حفاضات جافة">Dry diapers</strong><br><span data-en=">6-8 hours" data-ar=">٦-٨ ساعات">>6-8 hours</span></div></div>
+                    <div class="symptom-card"><span style="font-size:22px">👄</span><div><strong data-en="Dry mouth" data-ar="فم جاف">Dry mouth</strong><br><span data-en="Sticky saliva" data-ar="لعاب لزج">Sticky saliva</span></div></div>
+                    <div class="symptom-card"><span style="font-size:22px">😴</span><div><strong data-en="Very sleepy" data-ar="نعسان جداً">Very sleepy</strong><br><span data-en="Hard to wake" data-ar="صعب الإيقاظ">Hard to wake</span></div></div>
+                    <div class="symptom-card"><span style="font-size:22px">👁️</span><div><strong data-en="Sunken eyes" data-ar="عيون غائرة">Sunken eyes</strong><br><span data-en="Or soft spot" data-ar="أو النافوخ">Or soft spot</span></div></div>
+                </div>
+                <div class="info-box critical" style="margin-top:15px">
+                    <div class="info-icon">☎️</div>
+                    <div data-en="CALL DOCTOR if 2+ signs present. EMERGENCY if: won't drink, very lethargic, sunken fontanelle" data-ar="اتصلي بالطبيب إذا كانت ٢+ علامة. طوارئ: لا يشرب، نعسان جداً، اليافوخ غائر">CALL DOCTOR if 2+ signs present. EMERGENCY if: won't drink, very lethargic, sunken fontanelle</div>
+                </div>
+            </div>
+
+            <!-- CHOKING -->
+            <div class="emerg-card" style="border-color:#D32F2F">
+                <div class="emerg-header">
+                    <div class="emerg-icon" style="background:#D32F2F">🆘</div>
+                    <h3 class="emerg-title" style="color:#D32F2F" data-en="Choking Response - Infants Under 1 Year" data-ar="الاستجابة للاختناق - الرضع أقل من سنة">Choking Response - Infants Under 1 Year</h3>
+                </div>
+                <p data-en="If baby CANNOT cough, cry, or breathe:" data-ar="إذا كان الطفل لا يستطيع السعال أو البكاء أو التنفس:">If baby CANNOT cough, cry, or breathe:</p>
+                <div class="action-steps">
+                    <div class="action-step">
+                        <div class="step-num">1</div>
+                        <div>
+                            <strong data-en="5 Back Blows" data-ar="٥ ضربات على الظهر">5 Back Blows</strong>
+                            <p data-en="Hold baby face-down on forearm. Support head. Hit firmly between shoulder blades 5 times." data-ar="أمسكي الطفل وجهه للأسفل على الساعد. ادعمي الرأس. اضربي بقوة بين لوحي الكتف ٥ مرات">Hold baby face-down on forearm. Support head. Hit firmly between shoulder blades 5 times.</p>
+                        </div>
+                    </div>
+                    <div class="action-step">
+                        <div class="step-num">2</div>
+                        <div>
+                            <strong data-en="5 Chest Thrusts" data-ar="٥ ضغطات على الصدر">5 Chest Thrusts</strong>
+                            <p data-en="Turn baby face-up. Place 2 fingers on breastbone (below nipples). Push down 5 times (1.5 inches deep)." data-ar="اقلبي الطفل وجهه للأعلى. ضعي إصبعين على عظم الصدر (تحت الحلمات). اضغطي ٥ مرات">Turn baby face-up. Place 2 fingers on breastbone (below nipples). Push down 5 times (1.5 inches deep).</p>
+                        </div>
+                    </div>
+                    <div class="action-step">
+                        <div class="step-num">3</div>
+                        <div>
+                            <strong data-en="Repeat & Call Emergency" data-ar="كرري واتصلي بالطوارئ">Repeat & Call Emergency</strong>
+                            <p data-en="Repeat steps 1-2. Call Egypt 123 | Saudi 911. Continue until object out or baby unconscious (start CPR)." data-ar="كرري الخطوات ١-٢. اتصلي مصر ١٢٣ | السعودية ٩١١">Repeat steps 1-2. Call Egypt 123 | Saudi 911. Continue until object out or baby unconscious (start CPR).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box warn" style="margin-top:15px">
+                    <div class="info-icon">⚠️</div>
+                    <div data-en="NEVER do Heimlich maneuver on babies under 1 year. NEVER stick fingers in mouth blindly (can push object deeper)." data-ar="لا تفعلي مناورة هايمليك للرضع أقل من سنة. لا تدخلي أصابعك في الفم عشوائياً">NEVER do Heimlich maneuver on babies under 1 year. NEVER stick fingers in mouth blindly (can push object deeper).</div>
+                </div>
+            </div>
+
+            <!-- ALLERGIC REACTION -->
+            <div class="emerg-card">
+                <div class="emerg-header"><div class="emerg-icon">⚠️</div><h3 class="emerg-title" data-en="Allergic Reaction Signs" data-ar="علامات الحساسية">Allergic Reaction Signs</h3></div>
+                <div class="symptom-grid">
+                    <div class="symptom-card"><span style="font-size:22px">🔴</span><div><strong>Skin</strong><br>Hives, redness</div></div>
+                    <div class="symptom-card"><span style="font-size:22px">😮‍💨</span><div><strong>Breathing</strong><br>Wheezing</div></div>
+                    <div class="symptom-card"><span style="font-size:22px">🤢</span><div><strong>Stomach</strong><br>Vomiting</div></div>
+                    <div class="symptom-card"><span style="font-size:22px">😴</span><div><strong>Behavior</strong><br>Fussy, sleepy</div></div>
+                </div>
+            </div>
+
+            <div class="emerg-card" style="border-color:#B71C1C">
+                <div class="emerg-header"><div class="emerg-icon" style="background:#B71C1C">🚨</div><h3 class="emerg-title" style="color:#B71C1C" data-en="ANAPHYLAXIS = EMERGENCY" data-ar="صدمة الحساسية = طوارئ">ANAPHYLAXIS = EMERGENCY</h3></div>
+                <p><strong>2+ body systems = CALL EMERGENCY</strong></p>
+                <div class="action-steps">
+                    <div class="action-step"><div class="step-num">1</div><div><strong>Epinephrine</strong> if prescribed</div></div>
+                    <div class="action-step"><div class="step-num">2</div><div><strong data-en="Call:" data-ar="اتصلي:">Call:</strong> <span data-en="Egypt 123 | Saudi 911" data-ar="مصر ١٢٣ | السعودية ٩١١">Egypt 123 | Saudi 911</span></div></div>
+                    <div class="action-step"><div class="step-num">3</div><div data-en="Lay baby down, note time" data-ar="ضعي الطفل مستلقياً، سجلي الوقت">Lay baby down, note time</div></div>
+                </div>
+            </div>
+
+            <div class="info-box critical">
+                <div class="info-icon">📞</div>
+                <div>
+                    <strong data-en="Emergency Numbers:" data-ar="أرقام الطوارئ:">Emergency Numbers:</strong>
+                    <span data-en="Egypt 🇪🇬 123 | Saudi Arabia 🇸🇦 911 | Poison Control Egypt: 01222 332 647" data-ar="مصر 🇪🇬 ١٢٣ | السعودية 🇸🇦 ٩١١ | مركز السموم مصر: ٠١٢٢٢ ٣٣٢ ٦٤٧">Egypt 🇪🇬 123 | Saudi Arabia 🇸🇦 911 | Poison Control Egypt: 01222 332 647</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== DEVELOPMENT ========== -->
+        <section id="development" class="section">
+            <div class="sec-header">
+                <h2 data-en="🌟 Development Milestones" data-ar="🌟 مراحل النمو">🌟 Development Milestones</h2>
+                <p data-en="What to expect & when to worry" data-ar="ما تتوقعينه ومتى تقلقين">What to expect & when to worry</p>
+            </div>
+
+            <div class="mile-card">
+                <div class="mile-age">2 mo<br>شهران</div>
+                <div style="flex:1">
+                    <h4 data-en="First Smiles! 😊" data-ar="الابتسامات الأولى! 😊">First Smiles! 😊</h4>
+                    <div class="mile-chips">
+                        <span class="chip" data-en="👀 Follows faces & objects" data-ar="👀 يتابع الوجوه">👀 Follows faces & objects</span>
+                        <span class="chip" data-en="😊 Social smile" data-ar="😊 ابتسامة اجتماعية">😊 Social smile</span>
+                        <span class="chip" data-en="🗣️ Coos & gurgles" data-ar="🗣️ مناغاة">🗣️ Coos & gurgles</span>
+                        <span class="chip" data-en="🎯 Holds head up briefly" data-ar="🎯 يرفع الرأس قليلاً">🎯 Holds head up briefly</span>
+                    </div>
+                    <div class="info-box warn" style="margin-top:10px">
+                        <div class="info-icon">🚩</div>
+                        <div data-en="RED FLAG: No social smile by 3 months → See doctor" data-ar="علامة تحذير: لا ابتسامة اجتماعية بعد ٣ أشهر → راجعي الطبيب">RED FLAG: No social smile by 3 months → See doctor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mile-card">
+                <div class="mile-age">4 mo<br>٤ أشهر</div>
+                <div style="flex:1">
+                    <h4 data-en="Laughs & Reaches! 😂" data-ar="يضحك ويمد يده! 😂">Laughs & Reaches! 😂</h4>
+                    <div class="mile-chips">
+                        <span class="chip" data-en="😂 Laughs out loud" data-ar="😂 يضحك بصوت عالٍ">😂 Laughs out loud</span>
+                        <span class="chip" data-en="✋ Reaches for toys" data-ar="✋ يمد يده للألعاب">✋ Reaches for toys</span>
+                        <span class="chip" data-en="🎯 Good head control" data-ar="🎯 تحكم جيد بالرأس">🎯 Good head control</span>
+                        <span class="chip" data-en="👶 Pushes up on arms" data-ar="👶 يرفع نفسه على الذراعين">👶 Pushes up on arms</span>
+                    </div>
+                    <div class="info-box tip" style="margin-top:10px">
+                        <div class="info-icon">💡</div>
+                        <div data-en="Tummy time: 20-30 min/day total (in short sessions)" data-ar="وقت البطن: ٢٠-٣٠ دقيقة/يوم (جلسات قصيرة)">Tummy time: 20-30 min/day total (in short sessions)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mile-card">
+                <div class="mile-age">6 mo<br>٦ أشهر</div>
+                <div style="flex:1">
+                    <h4 data-en="Sits Up! 🪑" data-ar="يجلس! 🪑">Sits Up! 🪑</h4>
+                    <div class="mile-chips">
+                        <span class="chip" data-en="🪑 Sits with support" data-ar="🪑 يجلس بدعم">🪑 Sits with support</span>
+                        <span class="chip" data-en="🔄 Rolls both ways" data-ar="🔄 يتدحرج في الاتجاهين">🔄 Rolls both ways</span>
+                        <span class="chip" data-en="🗣️ Babbles (baba, mama)" data-ar="🗣️ يثرثر">🗣️ Babbles (baba, mama)</span>
+                        <span class="chip" data-en="🔄 Transfers objects" data-ar="🔄 ينقل الأشياء">🔄 Transfers objects</span>
+                        <span class="chip" data-en="👶 Recognizes familiar faces" data-ar="👶 يتعرف على الوجوه">👶 Recognizes familiar faces</span>
+                    </div>
+                    <div class="info-box warn" style="margin-top:10px">
+                        <div class="info-icon">🚩</div>
+                        <div data-en="RED FLAG: No babbling by 7 months OR very stiff/floppy muscles → See doctor" data-ar="علامة تحذير: لا ثرثرة بعد ٧ أشهر أو عضلات متيبسة/مترهلة → راجعي الطبيب">RED FLAG: No babbling by 7 months OR very stiff/floppy muscles → See doctor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mile-card">
+                <div class="mile-age">9 mo<br>٩ أشهر</div>
+                <div style="flex:1">
+                    <h4 data-en="Moving Around! 🐛" data-ar="يتحرك! 🐛">Moving Around! 🐛</h4>
+                    <div class="mile-chips">
+                        <span class="chip" data-en="🐛 Crawls or scoots" data-ar="🐛 يزحف">🐛 Crawls or scoots</span>
+                        <span class="chip" data-en="🪑 Sits without support" data-ar="🪑 يجلس بدون دعم">🪑 Sits without support</span>
+                        <span class="chip" data-en="👋 Waves bye-bye" data-ar="👋 يلوح وداعاً">👋 Waves bye-bye</span>
+                        <span class="chip" data-en="👆 Points at things" data-ar="👆 يشير للأشياء">👆 Points at things</span>
+                        <span class="chip" data-en="🔍 Looks for dropped toys" data-ar="🔍 يبحث عن الألعاب">🔍 Looks for dropped toys</span>
+                        <span class="chip" data-en="✊ Pincer grasp (finger & thumb)" data-ar="✊ إمساك بالإبهام والسبابة">✊ Pincer grasp (finger & thumb)</span>
+                    </div>
+                    <div class="info-box warn" style="margin-top:10px">
+                        <div class="info-icon">🚩</div>
+                        <div data-en="RED FLAG: Doesn't sit by 9mo OR no interest in interactive games (peek-a-boo) → See doctor" data-ar="علامة تحذير: لا يجلس بعمر ٩ أشهر أو لا اهتمام بالألعاب التفاعلية → راجعي الطبيب">RED FLAG: Doesn't sit by 9mo OR no interest in interactive games (peek-a-boo) → See doctor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mile-card">
+                <div class="mile-age">12 mo<br>سنة</div>
+                <div style="flex:1">
+                    <h4 data-en="First Birthday! 🎂" data-ar="عيد ميلاد أول! 🎂">First Birthday! 🎂</h4>
+                    <div class="mile-chips">
+                        <span class="chip" data-en="🚶 Stands alone, may take steps" data-ar="🚶 يقف وحده، قد يخطو">🚶 Stands alone, may take steps</span>
+                        <span class="chip" data-en="🗣️ Says 'mama' & 'dada' specifically" data-ar="🗣️ يقول ماما وبابا بوضوح">🗣️ Says 'mama' & 'dada' specifically</span>
+                        <span class="chip" data-en="👏 Claps hands" data-ar="👏 يصفق">👏 Claps hands</span>
+                        <span class="chip" data-en="🙋 Follows simple commands" data-ar="🙋 يتبع أوامر بسيطة">🙋 Follows simple commands</span>
+                        <span class="chip" data-en="🔍 Uses objects correctly (cup, brush)" data-ar="🔍 يستخدم الأشياء بشكل صحيح">🔍 Uses objects correctly (cup, brush)</span>
+                        <span class="chip" data-en="👋 Imitates actions" data-ar="👋 يقلد الأفعال">👋 Imitates actions</span>
+                    </div>
+                    <div class="info-box warn" style="margin-top:10px">
+                        <div class="info-icon">🚩</div>
+                        <div data-en="RED FLAG: No words by 15mo OR doesn't point/wave → See doctor" data-ar="علامة تحذير: لا كلمات بعمر ١٥ شهر أو لا يشير/يلوح → راجعي الطبيب">RED FLAG: No words by 15mo OR doesn't point/wave → See doctor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-icon">📌</div>
+                <div>
+                    <strong data-en="Remember:" data-ar="تذكري:">Remember:</strong>
+                    <span data-en="All babies develop at their own pace. These are general guidelines. Some babies skip crawling entirely and go straight to walking - that's okay! What matters is overall progress, not hitting every milestone on the exact date." data-ar="كل طفل ينمو بوتيرته الخاصة. هذه إرشادات عامة. بعض الأطفال يتخطون الزحف تماماً ويمشون مباشرة - لا بأس! المهم هو التقدم العام">All babies develop at their own pace. These are general guidelines. Some babies skip crawling entirely and go straight to walking - that's okay! What matters is overall progress, not hitting every milestone on the exact date.</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head" style="background:linear-gradient(135deg,var(--lavender),#D4C5E0)">
+                    <div class="card-icon">⚠️</div>
+                    <div class="card-title" data-en="General Red Flags at Any Age" data-ar="علامات تحذير عامة في أي عمر">General Red Flags at Any Age</div>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li data-en="Loses skills they once had" data-ar="يفقد مهارات كان يتقنها">Loses skills they once had</li>
+                        <li data-en="Doesn't make eye contact" data-ar="لا يقوم بالتواصل البصري">Doesn't make eye contact</li>
+                        <li data-en="Very stiff or very floppy body" data-ar="جسم متيبس جداً أو مترهل جداً">Very stiff or very floppy body</li>
+                        <li data-en="Doesn't respond to sounds/name" data-ar="لا يستجيب للأصوات/الاسم">Doesn't respond to sounds/name</li>
+                        <li data-en="No interest in people or surroundings" data-ar="لا اهتمام بالناس أو المحيط">No interest in people or surroundings</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== GROWTH TRACKING ========== -->
+        <section id="growth" class="section">
+            <div class="sec-header">
+                <h2 data-en="📊 Growth Tracking" data-ar="📊 تتبع النمو البدني">📊 Growth Tracking</h2>
+                <p data-en="Monitor your baby's physical growth" data-ar="راقبي النمو البدني لطفلك">Monitor your baby's physical growth</p>
+            </div>
+
+            <div class="growth-tracker">
+                <h3 style="margin-bottom:15px" data-en="WHO Growth Percentile Calculator" data-ar="حاسبة مئويات النمو من منظمة الصحة العالمية">WHO Growth Percentile Calculator</h3>
+                
+                <div class="growth-inputs">
+                    <div class="input-group">
+                        <label data-en="Baby's Age (months)" data-ar="عمر الطفل (أشهر)">Baby's Age (months)</label>
+                        <input type="number" id="growthAge" min="0" max="24" step="1" placeholder="0-24">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label data-en="Sex" data-ar="الجنس">Sex</label>
+                        <select id="growthSex">
+                            <option value="">Select / اختر</option>
+                            <option value="male">Male / ذكر</option>
+                            <option value="female">Female / أنثى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label data-en="Weight (kg)" data-ar="الوزن (كجم)">Weight (kg)</label>
+                        <input type="number" id="growthWeight" step="0.1" placeholder="e.g., 7.5">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label data-en="Length/Height (cm)" data-ar="الطول (سم)">Length/Height (cm)</label>
+                        <input type="number" id="growthLength" step="0.1" placeholder="e.g., 68.5">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label data-en="Head Circumference (cm)" data-ar="محيط الرأس (سم)">Head Circumference (cm)</label>
+                        <input type="number" id="growthHead" step="0.1" placeholder="e.g., 43.2">
+                    </div>
+                </div>
+
+                <button class="growth-btn" onclick="calculateGrowth()"><span data-en="Calculate Percentiles" data-ar="احسب المئويات">Calculate Percentiles</span></button>
+
+                <div id="growthResult" class="growth-result">
+                    <h4 style="margin-bottom:10px;color:var(--forest)" data-en="Growth Assessment" data-ar="تقييم النمو">Growth Assessment</h4>
+                    <div id="growthOutput"></div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-icon">📈</div>
+                <div>
+                    <strong data-en="Understanding Percentiles:" data-ar="فهم المئويات:">Understanding Percentiles:</strong>
+                    <p data-en="Percentiles show how your baby compares to other babies. 50th percentile = average. 3rd-97th percentile is normal range. What matters most is steady growth along their own curve, not the exact percentile." data-ar="المئويات تظهر كيف يقارن طفلك بالأطفال الآخرين. المئوية ٥٠ = متوسط. من ٣-٩٧ نطاق طبيعي. الأهم هو النمو المستمر على منحنى طفلك الخاص">Percentiles show how your baby compares to other babies. 50th percentile = average. 3rd-97th percentile is normal range. What matters most is steady growth along their own curve, not the exact percentile.</p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-head" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9)">
+                        <div class="card-icon">⚖️</div>
+                        <div class="card-title" data-en="Typical Weight Gain" data-ar="زيادة الوزن الطبيعية">Typical Weight Gain</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="0-3 months: 150-200g/week" data-ar="٠-٣ أشهر: ١٥٠-٢٠٠غ/أسبوع">0-3 months: 150-200g/week</li>
+                            <li data-en="3-6 months: 100-150g/week" data-ar="٣-٦ أشهر: ١٠٠-١٥٠غ/أسبوع">3-6 months: 100-150g/week</li>
+                            <li data-en="6-12 months: 70-90g/week" data-ar="٦-١٢ شهر: ٧٠-٩٠غ/أسبوع">6-12 months: 70-90g/week</li>
+                            <li data-en="Birth weight doubles by ~5 months" data-ar="وزن الولادة يتضاعف بحوالي ٥ أشهر">Birth weight doubles by ~5 months</li>
+                            <li data-en="Birth weight triples by ~12 months" data-ar="وزن الولادة يصبح ٣ أضعاف بحوالي ١٢ شهر">Birth weight triples by ~12 months</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9)">
+                        <div class="card-icon">📏</div>
+                        <div class="card-title" data-en="Typical Length/Height Gain" data-ar="زيادة الطول الطبيعية">Typical Length/Height Gain</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="0-6 months: ~2.5cm/month" data-ar="٠-٦ أشهر: ~٢.٥سم/شهر">0-6 months: ~2.5cm/month</li>
+                            <li data-en="6-12 months: ~1.3cm/month" data-ar="٦-١٢ شهر: ~١.٣سم/شهر">6-12 months: ~1.3cm/month</li>
+                            <li data-en="Total first year: ~25cm (50% more!)" data-ar="المجموع السنة الأولى: ~٢٥سم">Total first year: ~25cm (50% more!)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9)">
+                        <div class="card-icon">👶</div>
+                        <div class="card-title" data-en="Head Circumference" data-ar="محيط الرأس">Head Circumference</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="0-3 months: ~2cm/month" data-ar="٠-٣ أشهر: ~٢سم/شهر">0-3 months: ~2cm/month</li>
+                            <li data-en="3-6 months: ~1cm/month" data-ar="٣-٦ أشهر: ~١سم/شهر">3-6 months: ~1cm/month</li>
+                            <li data-en="6-12 months: ~0.5cm/month" data-ar="٦-١٢ شهر: ~٠.٥سم/شهر">6-12 months: ~0.5cm/month</li>
+                            <li data-en="Reflects brain growth" data-ar="يعكس نمو الدماغ">Reflects brain growth</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box warn">
+                <div class="info-icon">🚨</div>
+                <div>
+                    <strong data-en="When to See Doctor:" data-ar="متى تراجعين الطبيب:">When to See Doctor:</strong>
+                    <span data-en="No weight gain for 2+ weeks • Crossing >2 percentile lines up or down • Head growing too fast or too slow • Weight loss after first week" data-ar="لا زيادة في الوزن لمدة ٢+ أسابيع • عبور >٢ خط مئوي صعوداً أو هبوطاً • رأس ينمو بسرعة كبيرة أو قليلة • فقدان الوزن بعد الأسبوع الأول">No weight gain for 2+ weeks • Crossing >2 percentile lines up or down • Head growing too fast or too slow • Weight loss after first week</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TEETHING ========== -->
+        <section id="teething" class="section">
+            <div class="sec-header">
+                <h2 data-en="🦷 Teething Guide" data-ar="🦷 دليل التسنين">🦷 Teething Guide</h2>
+                <p data-en="When teeth appear & how to help" data-ar="متى تظهر الأسنان وكيف تساعدين">When teeth appear & how to help</p>
+            </div>
+
+            <div class="info-box">
+                <div class="info-icon">📅</div>
+                <div>
+                    <strong data-en="Typical Timeline:" data-ar="الجدول الزمني النموذجي:">Typical Timeline:</strong>
+                    <span data-en="Most babies start teething around 6 months, but it's normal anywhere from 3-12 months. Some babies are even born with teeth! Every baby is different." data-ar="معظم الأطفال يبدأون التسنين حوالي ٦ أشهر، لكنه طبيعي من ٣-١٢ شهر. بعض الأطفال يولدون بأسنان! كل طفل مختلف">Most babies start around 6 months, but 3-12 months is normal. Every baby is different.</span>
+                </div>
+            </div>
+
+            <h3 style="text-align:center;margin:20px 0 15px" data-en="Tooth Eruption Timeline" data-ar="جدول ظهور الأسنان">Tooth Eruption Timeline</h3>
+            
+            <div class="teeth-timeline">
+                <div class="tooth-card">
+                    <div class="tooth-icon">🦷</div>
+                    <div class="tooth-age" data-en="6-10 months" data-ar="٦-١٠ أشهر">6-10 months</div>
+                    <div class="tooth-name" data-en="Lower Central Incisors" data-ar="القواطع الوسطى السفلية">Lower Central Incisors</div>
+                    <div style="font-size:.75rem;color:#999;margin-top:4px" data-en="(bottom front 2)" data-ar="(الأماميتان السفليتان)">(bottom front 2)</div>
+                </div>
+
+                <div class="tooth-card">
+                    <div class="tooth-icon">🦷</div>
+                    <div class="tooth-age" data-en="8-12 months" data-ar="٨-١٢ شهر">8-12 months</div>
+                    <div class="tooth-name" data-en="Upper Central Incisors" data-ar="القواطع الوسطى العلوية">Upper Central Incisors</div>
+                    <div style="font-size:.75rem;color:#999;margin-top:4px" data-en="(top front 2)" data-ar="(الأماميتان العلويتان)">(top front 2)</div>
+                </div>
+
+                <div class="tooth-card">
+                    <div class="tooth-icon">🦷</div>
+                    <div class="tooth-age" data-en="9-13 months" data-ar="٩-١٣ شهر">9-13 months</div>
+                    <div class="tooth-name" data-en="Upper Lateral Incisors" data-ar="القواطع الجانبية العلوية">Upper Lateral Incisors</div>
+                    <div style="font-size:.75rem;color:#999;margin-top:4px" data-en="(next to front)" data-ar="(بجانب الأمامية)">(next to front)</div>
+                </div>
+
+                <div class="tooth-card">
+                    <div class="tooth-icon">🦷</div>
+                    <div class="tooth-age" data-en="10-16 months" data-ar="١٠-١٦ شهر">10-16 months</div>
+                    <div class="tooth-name" data-en="Lower Lateral Incisors" data-ar="القواطع الجانبية السفلية">Lower Lateral Incisors</div>
+                    <div style="font-size:.75rem;color:#999;margin-top:4px" data-en="(next to bottom front)" data-ar="(بجانب السفلية)">(bottom side)</div>
+                </div>
+
+                <div class="tooth-card">
+                    <div class="tooth-icon">🦷</div>
+                    <div class="tooth-age" data-en="13-19 months" data-ar="١٣-١٩ شهر">13-19 months</div>
+                    <div class="tooth-name" data-en="First Molars" data-ar="الأضراس الأولى">First Molars</div>
+                    <div style="font-size:.75rem;color:#999;margin-top:4px" data-en="(back teeth)" data-ar="(الأسنان الخلفية)">(back teeth)</div>
+                </div>
+
+                <div class="tooth-card">
+                    <div class="tooth-icon">🦷</div>
+                    <div class="tooth-age" data-en="16-22 months" data-ar="١٦-٢٢ شهر">16-22 months</div>
+                    <div class="tooth-name" data-en="Canines" data-ar="الأنياب">Canines</div>
+                    <div style="font-size:.75rem;color:#999;margin-top:4px" data-en="(pointed teeth)" data-ar="(الأسنان المدببة)">(pointed)</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-head" style="background:linear-gradient(135deg,#FFF0F5,#FFE4EC)">
+                        <div class="card-icon">😣</div>
+                        <div class="card-title" data-en="Teething Symptoms" data-ar="أعراض التسنين">Teething Symptoms</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Drooling more than usual" data-ar="سيلان اللعاب أكثر من المعتاد">Drooling more than usual</li>
+                            <li data-en="Chewing on everything" data-ar="يعض كل شيء">Chewing on everything</li>
+                            <li data-en="Fussy, irritable" data-ar="منزعج، سريع الغضب">Fussy, irritable</li>
+                            <li data-en="Swollen, tender gums" data-ar="لثة منتفخة وحساسة">Swollen, tender gums</li>
+                            <li data-en="Trouble sleeping" data-ar="صعوبة في النوم">Trouble sleeping</li>
+                            <li data-en="Mild low-grade fever (<38°C)" data-ar="حمى خفيفة (<٣٨°م)">Mild fever (<38°C)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9)">
+                        <div class="card-icon">✅</div>
+                        <div class="card-title" data-en="Safe Relief Methods" data-ar="طرق تخفيف آمنة">Safe Relief Methods</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Cold washcloth to chew (refrigerate, not freeze)" data-ar="قماش بارد للعض (بردي، لا تجمدي)">Cold washcloth to chew</li>
+                            <li data-en="Chilled teething ring (not frozen)" data-ar="حلقة تسنين باردة (ليست مجمدة)">Chilled teething ring</li>
+                            <li data-en="Gentle gum massage with clean finger" data-ar="تدليك اللثة بلطف بإصبع نظيف">Gum massage with clean finger</li>
+                            <li data-en="Cold food (if eating solids): frozen banana, chilled cucumber" data-ar="طعام بارد: موز مجمد، خيار بارد">Cold foods: banana, cucumber</li>
+                            <li data-en="Paracetamol (ask doctor for dose)" data-ar="باراسيتامول (اسألي الطبيب عن الجرعة)">Paracetamol (ask doctor)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head" style="background:linear-gradient(135deg,#FFEBEE,#FFCDD2)">
+                        <div class="card-icon">🚫</div>
+                        <div class="card-title" data-en="AVOID These" data-ar="تجنبي هذه">AVOID These</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Teething gels/tablets (dangerous benzocaine)" data-ar="جل/أقراص التسنين (بنزوكايين خطير)">Teething gels (benzocaine risk)</li>
+                            <li data-en="Amber teething necklaces (choking/strangulation)" data-ar="عقود العنبر (خطر الاختناق)">Amber necklaces (choking risk)</li>
+                            <li data-en="Frozen teethers (can damage gums)" data-ar="عضاضات مجمدة (تضر اللثة)">Frozen teethers (damage gums)</li>
+                            <li data-en="Aspirin or numbing gels on gums" data-ar="أسبرين أو جل تخدير على اللثة">Aspirin or numbing gels</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB)">
+                        <div class="card-icon">🪥</div>
+                        <div class="card-title" data-en="Dental Care Starts Now!" data-ar="العناية بالأسنان تبدأ الآن!">Dental Care Starts Now!</div>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li data-en="Clean gums even before teeth (soft cloth)" data-ar="نظفي اللثة حتى قبل الأسنان">Clean gums before teeth appear</li>
+                            <li data-en="Brush first tooth with soft baby brush" data-ar="نظفي السن الأول بفرشاة ناعمة">Brush first tooth gently</li>
+                            <li data-en="Tiny smear of fluoride toothpaste (<1000ppm)" data-ar="كمية صغيرة من معجون فلورايد">Tiny smear fluoride paste</li>
+                            <li data-en="Brush 2x/day (morning & bedtime)" data-ar="نظفي مرتين/يوم (صباح ومساء)">Brush 2x/day</li>
+                            <li data-en="First dental visit by age 1" data-ar="أول زيارة للطبيب عند السنة الأولى">First dental visit by age 1</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box warn">
+                <div class="info-icon">⚠️</div>
+                <div>
+                    <strong data-en="NOT Normal - See Doctor:" data-ar="ليس طبيعياً - راجعي الطبيب:">NOT Normal - See Doctor:</strong>
+                    <span data-en="High fever (>38.5°C) • Diarrhea • Rash • Extreme fussiness for days • Vomiting • Signs of ear infection. Teething causes mild discomfort, NOT serious illness." data-ar="حمى عالية (>٣٨.٥°م) • إسهال • طفح • انزعاج شديد لأيام • قيء • علامات التهاب الأذن. التسنين يسبب إزعاجاً خفيفاً، ليس مرضاً خطيراً">High fever (>38.5°C) • Diarrhea • Rash • Extreme fussiness for days • Vomiting. Teething causes mild discomfort, NOT serious illness.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    </div><!-- End content-wrapper -->
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print</button>
+
+    <footer>
+        <p>👶 Baby Care Guide | دليل رعاية الطفل</p>
+        <p class="disclaimer" data-en="Educational purposes only. Consult your pediatrician." data-ar="للأغراض التعليمية فقط. استشيري طبيب الأطفال.">Educational purposes only. Consult your pediatrician.</p>
+    </footer>
+
+    <script>
+        let lang='en';
+        function setLang(l){
+            lang=l;
+            document.body.classList.toggle('rtl',l==='ar');
+            document.documentElement.lang=l;
+            document.documentElement.dir=l==='ar'?'rtl':'ltr';
+            document.getElementById('btn-en').classList.toggle('active',l==='en');
+            document.getElementById('btn-ar').classList.toggle('active',l==='ar');
+            document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');
+            document.getElementById('btn-ar').setAttribute('aria-pressed',l==='ar');
+            document.querySelectorAll('[data-en][data-ar]').forEach(el=>el.textContent=el.getAttribute('data-'+l));
+            localStorage.setItem('lang',l);
+        }
+        
+        function setTheme(theme){
+            if(theme==='dark'){
+                document.body.classList.add('dark-mode');
+            }else{
+                document.body.classList.remove('dark-mode');
+            }
+            document.getElementById('btn-light').classList.toggle('active',theme==='light');
+            document.getElementById('btn-dark').classList.toggle('active',theme==='dark');
+            localStorage.setItem('theme',theme);
+        }
+        
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('profilePhotoPreview');
+                    const placeholder = document.getElementById('profilePhotoPlaceholder');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    document.getElementById('removePhotoBtn').style.display = 'inline-block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function removePhoto() {
+            document.getElementById('childPhoto').value = '';
+            document.getElementById('profilePhotoPreview').style.display = 'none';
+            document.getElementById('profilePhotoPreview').src = '';
+            document.getElementById('profilePhotoPlaceholder').style.display = 'flex';
+            document.getElementById('removePhotoBtn').style.display = 'none';
+        }
+        
+        function toggleSidebar(){
+            document.getElementById('sidebar').classList.toggle('show');
+        }
+        
+        function showSec(id){
+            document.querySelectorAll('.section').forEach(s=>{
+                s.classList.remove('active');
+                s.setAttribute('aria-hidden','true');
+            });
+            
+            const section = document.getElementById(id);
+            if (section) {
+                section.classList.add('active');
+                section.setAttribute('aria-hidden','false');
+            }
+            
+            // Update sidebar nav buttons
+            document.querySelectorAll('.sidebar .nav-btn, .sidebar-profile-btn').forEach(b=>{
+                b.classList.remove('active');
+                b.setAttribute('aria-selected','false');
+                b.setAttribute('tabindex','-1');
+            });
+            
+            if (id === 'profile') {
+                const profileBtn = document.getElementById('profileNavBtn');
+                if (profileBtn) {
+                    profileBtn.classList.add('active');
+                    profileBtn.setAttribute('aria-selected','true');
+                    profileBtn.setAttribute('tabindex','0');
+                }
+            } else {
+                // Check if event is defined (it won't be when called programmatically)
+                if (typeof event !== 'undefined' && event && event.target) {
+                    const activeBtn = event.target.closest('.nav-btn');
+                    if (activeBtn) {
+                        activeBtn.classList.add('active');
+                        activeBtn.setAttribute('aria-selected','true');
+                        activeBtn.setAttribute('tabindex','0');
+                        activeBtn.focus();
+                    }
+                }
+            }
+            
+            // Close sidebar on mobile
+            if (window.innerWidth <= 768) {
+                const sidebar = document.getElementById('sidebar');
+                if (sidebar) {
+                    sidebar.classList.remove('show');
+                }
+            }
+        }
+        
+        function updateSidebarProfile() {
+            const profile = profiles[currentProfile];
+            const name = profile.name || 'Child ' + (currentProfile + 1);
+            const age = profile.dob ? calculateAge(profile.dob) : '';
+            
+            const nameEl = document.getElementById('sidebarProfileName');
+            if (nameEl) {
+                nameEl.textContent = name + (age ? ` (${age})` : '');
+            }
+            
+            // sidebarProfileDetails was removed in narrow sidebar design
+            // const detailsEl = document.getElementById('sidebarProfileDetails');
+            // if (detailsEl) {
+            //     detailsEl.textContent = profile.sex ? 
+            //         (lang === 'ar' ? (profile.sex === 'male' ? 'ذكر' : 'أنثى') : (profile.sex === 'male' ? 'Male' : 'Female')) : 
+            //         (lang === 'ar' ? 'اضغط للتعديل' : 'Click to edit');
+            // }
+        }
+        
+        function updateProfileDisplay() {
+            const profile = profiles[currentProfile];
+            const name = profile.name || 'Child ' + (currentProfile + 1);
+            
+            const nameEl = document.getElementById('displayProfileName');
+            if (nameEl) {
+                nameEl.textContent = name;
+            }
+            
+            let html = '<div style="display:grid;gap:12px">';
+            
+            // Show photo if exists
+            if (profile.photo) {
+                html += `<div style="text-align:center;margin-bottom:10px"><img src="${profile.photo}" alt="${name}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid var(--coral)"></div>`;
+            }
+            
+            if (profile.sex) {
+                html += `<div><strong>${lang === 'ar' ? 'الجنس:' : 'Sex:'}</strong> ${profile.sex === 'male' ? (lang === 'ar' ? 'ذكر' : 'Male') : (lang === 'ar' ? 'أنثى' : 'Female')}</div>`;
+            }
+            if (profile.dob) {
+                const age = calculateAge(profile.dob);
+                html += `<div><strong>${lang === 'ar' ? 'تاريخ الميلاد:' : 'Date of Birth:'}</strong> ${profile.dob} (${age})</div>`;
+            }
+            if (profile.bloodGroup) {
+                html += `<div><strong>${lang === 'ar' ? 'فصيلة الدم:' : 'Blood Group:'}</strong> ${profile.bloodGroup}</div>`;
+            }
+            if (profile.birthWeight) {
+                html += `<div><strong>${lang === 'ar' ? 'الوزن عند الولادة:' : 'Birth Weight:'}</strong> ${profile.birthWeight} kg</div>`;
+            }
+            if (profile.birthLength) {
+                html += `<div><strong>${lang === 'ar' ? 'الطول عند الولادة:' : 'Birth Length:'}</strong> ${profile.birthLength} cm</div>`;
+            }
+            if (profile.allergies) {
+                html += `<div><strong>${lang === 'ar' ? 'الحساسية:' : 'Allergies:'}</strong> ${profile.allergies}</div>`;
+            }
+            if (profile.notes) {
+                html += `<div><strong>${lang === 'ar' ? 'ملاحظات:' : 'Notes:'}</strong> ${profile.notes}</div>`;
+            }
+            
+            html += '</div>';
+            
+            const contentEl = document.getElementById('profileDetailsContent');
+            if (contentEl) {
+                contentEl.innerHTML = html || `<p style="color:#999;font-style:italic">${lang === 'ar' ? 'لم يتم إضافة تفاصيل بعد. اضغط تعديل الملف لإضافة المعلومات.' : 'No details added yet. Click Edit Profile to add information.'}</p>`;
+            }
+        }
+        function showTab(id){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.getElementById(id+'-tab').classList.add('active');document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));event.target.closest('.tab-btn').classList.add('active')}
+        function showPos(id){document.querySelectorAll('.pos-content').forEach(p=>p.classList.remove('active'));document.getElementById(id+'-pos').classList.add('active');document.querySelectorAll('.pos-tab').forEach(t=>t.classList.remove('active'));event.target.classList.add('active')}
+        function showCountry(c){document.querySelectorAll('.vax-content').forEach(v=>v.classList.remove('active'));document.getElementById(c+'-vax').classList.add('active');document.querySelectorAll('.country-btn').forEach(b=>b.classList.remove('active'));event.target.closest('.country-btn').classList.add('active')}
+        function toggleVax(el,c){
+            el.classList.toggle('checked');
+            const isChecked = el.classList.contains('checked');
+            el.setAttribute('role', 'checkbox');
+            el.setAttribute('aria-checked', isChecked);
+            const vaccineName = el.querySelector('.vax-name').textContent;
+            el.setAttribute('aria-label', `${vaccineName} - ${isChecked ? (lang === 'ar' ? 'مكتمل' : 'completed') : (lang === 'ar' ? 'غير مكتمل' : 'not completed')}`);
+            updateProg(c);
+            saveData();
+        }
+        function updateProg(c){const cont=document.getElementById(c+'-vax'),total=cont.querySelectorAll('.vax-item').length,checked=cont.querySelectorAll('.vax-item.checked').length,pct=Math.round(checked/total*100);document.getElementById(c+'-pct').textContent=pct+'%';document.getElementById(c+'-bar').style.width=pct+'%'}
+        function saveData(){const data={egypt:[],saudi:[]};['egypt','saudi'].forEach(c=>{document.querySelectorAll('#'+c+'-vax .vax-item').forEach((item,i)=>{const date=item.querySelector('input[type="date"]');data[c].push({checked:item.classList.contains('checked'),date:date?date.value:''})})});localStorage.setItem('vaxData',JSON.stringify(data))}
+        function loadData(){const saved=localStorage.getItem('vaxData');if(saved){const data=JSON.parse(saved);['egypt','saudi'].forEach(c=>{const items=document.querySelectorAll('#'+c+'-vax .vax-item');if(data[c])data[c].forEach((v,i)=>{if(items[i]){if(v.checked)items[i].classList.add('checked');const date=items[i].querySelector('input[type="date"]');if(date&&v.date)date.value=v.date}});updateProg(c)})}const savedLang=localStorage.getItem('lang');if(savedLang)setLang(savedLang)}
+        document.querySelectorAll('.vax-date input').forEach(input=>input.addEventListener('change',saveData));
+        loadData();
+
+        // Growth Calculator
+        function calculateGrowth() {
+            const age = parseFloat(document.getElementById('growthAge').value);
+            const sex = document.getElementById('growthSex').value;
+            const weight = parseFloat(document.getElementById('growthWeight').value);
+            const length = parseFloat(document.getElementById('growthLength').value);
+            const head = parseFloat(document.getElementById('growthHead').value);
+
+            if (!age || !sex || isNaN(age)) {
+                alert(lang === 'ar' ? 'الرجاء إدخال العمر والجنس' : 'Please enter age and sex');
+                return;
+            }
+
+            let output = '';
+
+            // Simplified percentile estimation (approximation for demonstration)
+            // In production, use actual WHO data tables
+            if (!isNaN(weight)) {
+                const weightPercentile = estimatePercentile(weight, age, sex, 'weight');
+                output += `<p><strong>${lang === 'ar' ? 'الوزن:' : 'Weight:'}</strong> ${weight}kg → ${weightPercentile}${lang === 'ar' ? ' مئوي' : 'th percentile'} ${getPercentileStatus(weightPercentile)}</p>`;
+            }
+
+            if (!isNaN(length)) {
+                const lengthPercentile = estimatePercentile(length, age, sex, 'length');
+                output += `<p><strong>${lang === 'ar' ? 'الطول:' : 'Length:'}</strong> ${length}cm → ${lengthPercentile}${lang === 'ar' ? ' مئوي' : 'th percentile'} ${getPercentileStatus(lengthPercentile)}</p>`;
+            }
+
+            if (!isNaN(head)) {
+                const headPercentile = estimatePercentile(head, age, sex, 'head');
+                output += `<p><strong>${lang === 'ar' ? 'محيط الرأس:' : 'Head Circumference:'}</strong> ${head}cm → ${headPercentile}${lang === 'ar' ? ' مئوي' : 'th percentile'} ${getPercentileStatus(headPercentile)}</p>`;
+            }
+
+            if (output) {
+                output += `<p style="margin-top:15px;font-size:.9rem;color:#666"><em>${lang === 'ar' ? 'ملاحظة: هذه تقديرات تقريبية. استشيري طبيب الأطفال لتقييم دقيق.' : 'Note: These are approximate estimates. Consult your pediatrician for accurate assessment.'}</em></p>`;
+                document.getElementById('growthOutput').innerHTML = output;
+                document.getElementById('growthResult').classList.add('show');
+            } else {
+                alert(lang === 'ar' ? 'الرجاء إدخال قياس واحد على الأقل' : 'Please enter at least one measurement');
+            }
+        }
+
+        function estimatePercentile(value, age, sex, type) {
+            // Simplified percentile estimation based on typical WHO ranges
+            // This is a rough approximation - real implementation should use WHO tables
+            const ranges = {
+                weight: sex === 'male' ? 
+                    {0: [2.5, 3.3, 4.4], 3: [5.0, 6.0, 7.2], 6: [6.4, 7.9, 9.5], 12: [7.7, 9.6, 11.8]} :
+                    {0: [2.4, 3.2, 4.2], 3: [4.5, 5.4, 6.6], 6: [5.7, 7.3, 8.9], 12: [7.0, 8.9, 10.9]},
+                length: sex === 'male' ?
+                    {0: [46, 49.9, 53.7], 3: [57, 61.4, 65.5], 6: [63, 67.6, 72.0], 12: [71, 75.7, 80.5]} :
+                    {0: [45.4, 49.1, 52.9], 3: [55, 59.8, 64.0], 6: [61, 65.7, 70.3], 12: [68.9, 74.0, 79.2]},
+                head: sex === 'male' ?
+                    {0: [32, 34.5, 37], 3: [38, 40.5, 43], 6: [41, 43.3, 45.8], 12: [43.5, 46.1, 48.6]} :
+                    {0: [31.5, 33.9, 36.3], 3: [37, 39.5, 42], 6: [40, 42.2, 44.7], 12: [42.2, 44.9, 47.5]}
+            };
+
+            const closestAge = Object.keys(ranges[type]).reduce((prev, curr) => 
+                Math.abs(curr - age) < Math.abs(prev - age) ? curr : prev
+            );
+
+            const [p3, p50, p97] = ranges[type][closestAge];
+
+            if (value < p3) return '<3';
+            if (value < p50) return Math.round(3 + (value - p3) / (p50 - p3) * 47);
+            if (value < p97) return Math.round(50 + (value - p50) / (p97 - p50) * 47);
+            return '>97';
+        }
+
+        function getPercentileStatus(percentile) {
+            const val = typeof percentile === 'string' ? parseInt(percentile) || 0 : percentile;
+            if (percentile === '<3' || percentile === '>97') return '⚠️';
+            if (val >= 10 && val <= 90) return '✅';
+            return '⚖️';
+        }
+
+        // Profile Management
+        let currentProfile = 0;
+        let editingProfileIndex = -1;
+        let profiles = JSON.parse(localStorage.getItem('profiles')) || [
+            {
+                name: 'Child 1',
+                sex: '',
+                dob: '',
+                bloodGroup: '',
+                birthWeight: '',
+                birthLength: '',
+                allergies: '',
+                notes: '',
+                photo: '',
+                data: {}
+            }
+        ];
+
+        function switchProfile(index) {
+            // Save current profile data first
+            saveProfileData();
+            
+            currentProfile = index;
+            
+            // Update active tab
+            document.querySelectorAll('.profile-tab:not(.add-profile)').forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            
+            // Load profile data
+            loadProfileData();
+            
+            // Update sidebar
+            updateSidebarProfile();
+            
+            // Update profile display
+            updateProfileDisplay();
+        }
+
+        function addProfile() {
+            editingProfileIndex = profiles.length;
+            openProfileModal(true);
+        }
+
+        function editProfile(index) {
+            editingProfileIndex = index;
+            const profile = profiles[index];
+            
+            // Populate form
+            document.getElementById('childName').value = profile.name || '';
+            document.getElementById('childSex').value = profile.sex || '';
+            document.getElementById('childDOB').value = profile.dob || '';
+            document.getElementById('childBlood').value = profile.bloodGroup || '';
+            document.getElementById('childWeight').value = profile.birthWeight || '';
+            document.getElementById('childLength').value = profile.birthLength || '';
+            document.getElementById('childAllergies').value = profile.allergies || '';
+            document.getElementById('childNotes').value = profile.notes || '';
+            
+            // Load photo if exists
+            if (profile.photo) {
+                document.getElementById('profilePhotoPreview').src = profile.photo;
+                document.getElementById('profilePhotoPreview').style.display = 'block';
+                document.getElementById('profilePhotoPlaceholder').style.display = 'none';
+                document.getElementById('removePhotoBtn').style.display = 'inline-block';
+            } else {
+                removePhoto();
+            }
+            
+            openProfileModal(false);
+        }
+
+        function openProfileModal(isNew) {
+            const modal = document.getElementById('profileModal');
+            const deleteBtn = document.getElementById('deleteProfileBtn');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            if (isNew) {
+                document.getElementById('profileForm').reset();
+                deleteBtn.style.display = 'none';
+                modalTitle.textContent = lang === 'ar' ? 'طفل جديد' : 'New Child';
+            } else {
+                deleteBtn.style.display = profiles.length > 1 ? 'block' : 'none';
+                modalTitle.textContent = lang === 'ar' ? 'تعديل الملف' : 'Edit Profile';
+            }
+            
+            modal.classList.add('show');
+            document.getElementById('childName').focus();
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('show');
+            editingProfileIndex = -1;
+        }
+
+        function saveProfile() {
+            const photoPreview = document.getElementById('profilePhotoPreview');
+            const profile = {
+                name: document.getElementById('childName').value,
+                sex: document.getElementById('childSex').value,
+                dob: document.getElementById('childDOB').value,
+                bloodGroup: document.getElementById('childBlood').value,
+                birthWeight: document.getElementById('childWeight').value,
+                birthLength: document.getElementById('childLength').value,
+                allergies: document.getElementById('childAllergies').value,
+                notes: document.getElementById('childNotes').value,
+                photo: photoPreview.style.display === 'block' ? photoPreview.src : '',
+                data: editingProfileIndex < profiles.length ? profiles[editingProfileIndex].data : {}
+            };
+
+            if (editingProfileIndex < profiles.length) {
+                // Editing existing profile
+                profiles[editingProfileIndex] = profile;
+            } else {
+                // Adding new profile
+                profiles.push(profile);
+            }
+
+            localStorage.setItem('profiles', JSON.stringify(profiles));
+            renderProfileTabs();
+            closeProfileModal();
+
+            // Switch to the edited/new profile
+            switchProfile(editingProfileIndex);
+        }
+
+        function deleteProfile() {
+            if (profiles.length <= 1) {
+                alert(lang === 'ar' ? 'لا يمكن حذف الملف الوحيد' : 'Cannot delete the only profile');
+                return;
+            }
+
+            const confirmMsg = lang === 'ar' 
+                ? `هل أنت متأكد من حذف ملف "${profiles[editingProfileIndex].name}"؟ سيتم حذف جميع البيانات.`
+                : `Are you sure you want to delete "${profiles[editingProfileIndex].name}"? All data will be lost.`;
+
+            if (confirm(confirmMsg)) {
+                profiles.splice(editingProfileIndex, 1);
+                localStorage.setItem('profiles', JSON.stringify(profiles));
+                
+                closeProfileModal();
+                renderProfileTabs();
+                
+                // Switch to first profile
+                switchProfile(0);
+            }
+        }
+
+        function renderProfileTabs() {
+            const container = document.getElementById('profileTabs');
+            const addBtn = container.querySelector('.add-profile');
+            
+            // Remove all existing tabs except add button
+            container.querySelectorAll('.profile-tab:not(.add-profile)').forEach(tab => tab.remove());
+            
+            // Add tabs for all profiles
+            profiles.forEach((profile, index) => {
+                const tab = document.createElement('button');
+                tab.className = 'profile-tab' + (index === currentProfile ? ' active' : '');
+                tab.setAttribute('data-profile', index);
+                tab.onclick = () => switchProfile(index);
+                
+                const displayName = profile.name || `Child ${index + 1}`;
+                const age = profile.dob ? calculateAge(profile.dob) : '';
+                const ageText = age ? ` (${age})` : '';
+                
+                tab.innerHTML = `
+                    <span>${displayName}${ageText}</span>
+                    <button class="edit-profile-btn" onclick="event.stopPropagation();editProfile(${index})" title="${lang === 'ar' ? 'تعديل' : 'Edit'}">✏️</button>
+                `;
+                
+                container.insertBefore(tab, addBtn);
+            });
+        }
+
+        function calculateAge(dob) {
+            const birthDate = new Date(dob);
+            const today = new Date();
+            const months = (today.getFullYear() - birthDate.getFullYear()) * 12 + (today.getMonth() - birthDate.getMonth());
+            
+            if (months < 12) {
+                return lang === 'ar' ? `${months} شهر` : `${months}mo`;
+            } else {
+                const years = Math.floor(months / 12);
+                const remainingMonths = months % 12;
+                if (remainingMonths === 0) {
+                    return lang === 'ar' ? `${years} سنة` : `${years}yr`;
+                }
+                return lang === 'ar' ? `${years}س ${remainingMonths}ش` : `${years}y ${remainingMonths}m`;
+            }
+        }
+
+        function saveProfileData() {
+            const data = {egypt: [], saudi: []};
+            ['egypt', 'saudi'].forEach(c => {
+                document.querySelectorAll('#' + c + '-vax .vax-item').forEach((item, i) => {
+                    const date = item.querySelector('input[type="date"]');
+                    data[c].push({
+                        checked: item.classList.contains('checked'),
+                        date: date ? date.value : ''
+                    });
+                });
+            });
+            profiles[currentProfile].data = data;
+            localStorage.setItem('profiles', JSON.stringify(profiles));
+        }
+
+        function loadProfileData() {
+            const data = profiles[currentProfile].data;
+            if (data && (data.egypt || data.saudi)) {
+                ['egypt', 'saudi'].forEach(c => {
+                    const items = document.querySelectorAll('#' + c + '-vax .vax-item');
+                    if (data[c]) {
+                        data[c].forEach((v, i) => {
+                            if (items[i]) {
+                                if (v.checked) items[i].classList.add('checked');
+                                else items[i].classList.remove('checked');
+                                const date = items[i].querySelector('input[type="date"]');
+                                if (date) date.value = v.date || '';
+                            }
+                        });
+                        updateProg(c);
+                    }
+                });
+            }
+        }
+
+        // PDF Export
+        function exportVaxPDF() {
+            const activeCountry = document.querySelector('.vax-content.active').id.replace('-vax', '');
+            const profileName = profiles[currentProfile].name;
+            
+            alert(lang === 'ar' 
+                ? `ملاحظة: استخدمي وظيفة الطباعة (Ctrl+P أو ⌘+P) واختاري "حفظ كـ PDF" للحصول على سجل التطعيمات لـ ${profileName}` 
+                : `Note: Use Print function (Ctrl+P or ⌘+P) and select "Save as PDF" to get vaccination record for ${profileName}`);
+            
+            window.print();
+        }
+
+        // Load profiles on start
+        window.addEventListener('load', () => {
+            try {
+                renderProfileTabs();
+                loadProfileData();
+                updateSidebarProfile();
+                updateProfileDisplay();
+                
+                // Load saved theme
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                setTheme(savedTheme);
+                
+                // Add keyboard navigation for tabs
+                setupKeyboardNav();
+            } catch (error) {
+                console.error('Initialization error:', error);
+                // Still try to show the profile section at least
+                const profileSection = document.getElementById('profile');
+                if (profileSection) {
+                    profileSection.classList.add('active');
+                }
+            }
+        });
+
+        // Keyboard Navigation
+        function setupKeyboardNav() {
+            const navWrap = document.querySelector('.nav-wrap');
+            
+            navWrap.addEventListener('keydown', (e) => {
+                const tabs = Array.from(navWrap.querySelectorAll('.nav-btn'));
+                const currentIndex = tabs.findIndex(tab => tab === document.activeElement);
+                
+                let newIndex = currentIndex;
+                
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    newIndex = currentIndex + 1 < tabs.length ? currentIndex + 1 : 0;
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    newIndex = currentIndex - 1 >= 0 ? currentIndex - 1 : tabs.length - 1;
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    newIndex = 0;
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    newIndex = tabs.length - 1;
+                }
+                
+                if (newIndex !== currentIndex) {
+                    tabs[newIndex].click();
+                }
+            });
+            
+            // Close modal on outside click
+            document.getElementById('profileModal').addEventListener('click', (e) => {
+                if (e.target.id === 'profileModal') {
+                    closeProfileModal();
+                }
+            });
+            
+            // Close modal on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && document.getElementById('profileModal').classList.contains('show')) {
+                    closeProfileModal();
+                }
+            });
+        }
+
+        // Add aria-label to sections
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.section').forEach(section => {
+                section.setAttribute('role', 'tabpanel');
+                section.setAttribute('aria-hidden', !section.classList.contains('active'));
+            });
+            
+            // Add skip to content link (hidden visually but available to screen readers)
+            const skipLink = document.createElement('a');
+            skipLink.href = '#main-content';
+            skipLink.textContent = lang === 'ar' ? 'انتقل إلى المحتوى الرئيسي' : 'Skip to main content';
+            skipLink.style.cssText = 'position:absolute;left:-9999px;z-index:999';
+            skipLink.onfocus = function() { this.style.left = '0'; this.style.padding = '10px'; this.style.background = 'var(--coral)'; this.style.color = '#fff'; };
+            skipLink.onblur = function() { this.style.left = '-9999px'; };
+            document.body.insertBefore(skipLink, document.body.firstChild);
+        });
+    </script>
+
+    <!-- PWA Initialization -->
+    <script src="pwa-init.js"></script>
+</body>
+</html>
